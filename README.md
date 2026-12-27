@@ -18,7 +18,7 @@ Empieza a jugar desde el icono, no desde Safari: el progreso de uno y otro puede
 ## Datos
 
 - Los dibujos, la escritura y los ajustes se guardan solo en el iPad. La app no tiene cuentas, anuncios ni analítica, y no envía lo que hace el niño.
-- Si se borra la app o los datos de Safari, se pierde el progreso. En **Para adultos** (mantén pulsada la rueda dentada) están **Hacer copia** y **Recuperar copia**.
+- Si se borra la app o los datos de Safari, se pierde el progreso. En **Para adultos** (toca la rueda dentada) están **Hacer copia** y **Recuperar copia**.
 - No subas a este repositorio las copias (`palabras-vivas-AAAA-MM-DD.json`): contienen los dibujos y la escritura del niño, y el repositorio es público.
 
 ## Estructura
