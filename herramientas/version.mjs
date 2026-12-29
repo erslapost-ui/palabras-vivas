@@ -11,6 +11,7 @@ const lista = [
   ...lee('fuentes').filter(f => f.endsWith('.woff2')),
   ...lee('iconos').filter(f => f.endsWith('.png')),
   ...lee('img'),
+  ...lee('voz'),
 ];
 const huella = createHash('sha256');
 for (const f of lista) huella.update(f).update(readFileSync(join(raiz, f)));

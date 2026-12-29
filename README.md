@@ -29,6 +29,7 @@ Empieza a jugar desde el icono, no desde Safari: el progreso de uno y otro puede
 | `arte.js` | Dibujos guiados paso a paso |
 | `trazos.js` | Trazado en cursiva de cada palabra |
 | `img/` | Fondos, personajes y herramientas |
+| `voz/` | Voces grabadas: cada sílaba, palabra y frase |
 | `fuentes/`, `iconos/` | Tipografías, icono y pantallas de arranque |
 | `sw.js`, `manifest.webmanifest` | Instalación y uso sin conexión |
 | `herramientas/version.mjs` | Recalcula la versión y la lista de archivos de `sw.js` |
@@ -48,4 +49,5 @@ GitHub Pages publica la rama `main`. El iPad busca la versión nueva al volver a
 ## Créditos
 
 - Ilustraciones generadas con Gemini.
+- Voces sintetizadas con Kokoro-82M (licencia Apache 2.0), voces «ef_dora» y «em_alex». Las palabras y frases nuevas hay que grabarlas; mientras tanto las dice la voz del iPad.
 - Tipografías Andika y Londrina Solid. Los trazos de cursiva parten de Playwrite. Las licencias están en `fuentes/`.

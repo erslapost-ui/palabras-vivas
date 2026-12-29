@@ -1,6 +1,6 @@
 // Guarda la app entera en el iPad para jugar sin conexión.
 // VERSION y ARCHIVOS los escribe herramientas/version.mjs: no editar a mano.
-const VERSION = '5d57f03d58';
+const VERSION = '58c3976ddd';
 const ARCHIVOS = [
   "index.html",
   "arte.js",
@@ -123,7 +123,11 @@ const ARCHIVOS = [
   "img/templo.webp",
   "img/tierra.webp",
   "img/torre.webp",
-  "img/troya.webp"
+  "img/troya.webp",
+  "voz/alex.bin",
+  "voz/alex.json",
+  "voz/dora.bin",
+  "voz/dora.json"
 ];
 const CACHE = 'palabras-vivas-' + VERSION;
 

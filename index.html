@@ -341,7 +341,7 @@ const $=i=>document.getElementById(i),el=(t,p={},...h)=>{const e=Object.assign(d
 
 /* ---------- Guardado en el iPad ---------- */
 const K='palabras-vivas-1';
-let S={aj:{t:0,mano:'d',entrada:'auto',voz:'si',son:'si',min:15,vel:'lenta',quien:'',mem:'pide',rec:[],nivel:1},w:{},e:{}};
+let S={aj:{t:0,mano:'d',entrada:'auto',voz:'si',son:'si',min:15,vel:'lenta',loc:'dora',quien:'',mem:'pide',rec:[],nivel:1},w:{},e:{}};
 try{const g=JSON.parse(localStorage.getItem(K));if(g)S={aj:{...S.aj,...g.aj},w:g.w||{},e:g.e||{}}}catch{}
 const pal=w=>S.w[w]??={t:0,d:[],sal:0,traza:0,mem:0,ink:[],hecho:false,papel:false,err:0,dt:0};
 const esc=e=>S.e[e]??={t:0,mis:0,pos:{},ink:[],ayuda:0,fallos:0};
@@ -354,7 +354,7 @@ function guarda(tipo,k){
 async function conecta(){try{await navigator.storage?.persist?.()}catch{}}
 
 /* ---------- Voz ---------- */
-let voz=null,turno=0,frase=null;
+let voz=null,turno=0,frase=null,ac=null;
 // Voces de broma o robóticas que traen algunos sistemas: solo se usan si no hay otra
 const RARAS=/eddy|flo\b|grandma|grandpa|abuel|reed|rocko|sandy|shelley|espeak/i,BUENAS=/m[oó]nica|marisol|jorge|google/i;
 const listaVoces=()=>{try{return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang))}catch{return[]}};
@@ -363,25 +363,59 @@ voces();try{speechSynthesis.addEventListener('voiceschanged',voces)}catch{}
 const VEL={muylenta:.4,lenta:.55,normal:.8},pausa=ms=>new Promise(f=>setTimeout(f,ms));
 // iPad solo deja hablar tras un toque: el primero abre la voz
 addEventListener('pointerup',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch{}},{once:true,capture:true});
-function calla(){turno++;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch{}return turno}
-// Dice un trozo y avisa al terminar. Sin voz, espera lo mismo: las animaciones siguen enseñando.
-function emite(t){return new Promise(ok=>{
+function calla(){turno++;try{sonando?.stop()}catch{}sonando=null;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch{}return turno}
+/* Voces grabadas: cada sílaba, palabra y frase es un audio propio dentro de voz/*.bin; voz/*.json dice dónde empieza cada uno.
+   Si se añade una palabra o frase hay que grabarla; mientras tanto la dice la voz del iPad. */
+const banco={},NUM=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];
+const claveVoz=t=>t.toLowerCase().replace(/\d/g,d=>NUM[d]).replace(/[¿?¡!.,;:]/g,'').replace(/\s+/g,' ').trim();
+function cargaVoz(n){return banco[n]??=Promise.all([fetch(`voz/${n}.json`).then(r=>r.ok?r.json():Promise.reject()),fetch(`voz/${n}.bin`).then(r=>r.ok?r.arrayBuffer():Promise.reject())]).then(([m,b])=>({...m,b,h:new Map})).catch(()=>{delete banco[n];return null})}
+const miVoz=()=>S.aj.voz=='si'&&S.aj.loc!='ipad'?cargaVoz(S.aj.loc=='alex'?'alex':'dora'):null;
+function contexto(){ac??=new (self.AudioContext||self.webkitAudioContext)();if(ac.state!='running')ac.resume().catch(()=>{});return ac}
+try{navigator.audioSession.type='playback'}catch{} // que suene aunque el iPad esté en silencio
+addEventListener('pointerup',()=>{try{contexto()}catch{}},{capture:true});
+// Más lento o más rápido sin cambiar el tono: solapa trozos de 30 ms donde mejor encajan. f>1 alarga
+function estira(x,sr,f){
+ const N=sr*.03|0,H=N>>1,B=sr*.007|0,o=new Float32Array(Math.ceil(x.length*f)+N*2),v=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N));let p=0,k=0;
+ for(let q=0;q+N<o.length;q+=H,k++){let a=Math.round(k*H/f);if(a+N+B>=x.length)break;
+  if(k){let m=-1e9,z=a;const c=p+H;for(let d=-B;d<=B;d+=3){const b=a+d;if(b<0)continue;let e=0;for(let i=0;i<H;i+=5)e+=x[b+i]*(x[c+i]||0);if(e>m){m=e;z=b}}a=z}
+  for(let i=0;i<N;i++)o[q+i]+=x[a+i]*(k||i>H?v[i]:1);p=a}
+ return o.subarray(0,Math.max(1,Math.round(x.length*f)))}
+const RITMO={muylenta:1.3,lenta:1,normal:.86},HUECO={muylenta:620,lenta:400,normal:230};
+async function clip(B,k){
+ const q=k+'|'+S.aj.vel;if(B.h.has(q))return B.h.get(q);const [a,n]=B.i[k],c=contexto();let b=await new Promise((f,g)=>{const p=c.decodeAudioData(B.b.slice(a,a+n),f,g);p?.catch?.(g)});
+ const f=RITMO[S.aj.vel]||1;if(f!=1){const y=estira(b.getChannelData(0),b.sampleRate,f),z=c.createBuffer(1,y.length,b.sampleRate);z.getChannelData(0).set(y);b=z}
+ if(B.h.size>40)B.h.delete(B.h.keys().next().value);B.h.set(q,b);return b}
+let sonando=null;
+const toca=b=>new Promise(ok=>{const c=contexto(),n=c.createBufferSource();n.buffer=b;n.connect(c.destination);let h=false;const fin=()=>{if(!h){h=true;clearTimeout(tm);if(sonando==n)sonando=null;ok()}},tm=setTimeout(fin,b.duration*1000+500);n.onended=fin;sonando=n;n.start()});
+// Frase entera si está grabada; si no, por partes («Escribe sol.» + «Empieza en el número dos.»)
+const partes=(B,t)=>{const k=claveVoz(t);if(B.i[k])return[k];const p=t.split(/(?<=[.:!?])\s+/).map(claveVoz).filter(Boolean);return p.length&&p.every(x=>B.i[x])?p:null};
+// Dice un texto (o la grabación k) y avisa al terminar. Sin voz, espera lo mismo: las animaciones siguen enseñando.
+async function emite(t,k){
+ const yo=turno,B=await miVoz();if(yo!=turno)return;
+ const P=B&&(k&&B.i[k]?[k]:partes(B,t));
+ if(P)try{const bs=await Promise.all(P.map(x=>clip(B,x)));for(let i=0;i<bs.length;i++){if(yo!=turno)return;if(i)await pausa(230);if(yo!=turno)return;await toca(bs[i])}return}catch{}
+ if(yo==turno)await emiteIpad(t);
+}
+function emiteIpad(t){return new Promise(ok=>{
  const ritmo=VEL[S.aj.vel]||.55,dura=350+t.length*60/ritmo;let hay=false;try{hay=S.aj.voz=='si'&&(voz||!speechSynthesis.getVoices().length)}catch{}
  if(!hay)return setTimeout(ok,dura);
  let hecho=false,tm;const fin=()=>{if(!hecho){hecho=true;clearTimeout(tm);ok()}};
  try{const u=frase=new SpeechSynthesisUtterance(t);if(voz)u.voice=voz;u.lang=voz?.lang||'es-ES';u.rate=ritmo;u.onend=u.onerror=fin;tm=setTimeout(fin,dura*2.5+1500);speechSynthesis.speak(u)}catch{fin()}
 })}
-async function di(t){const yo=calla();await pausa(80);if(yo==turno)await emite(t)}
-// Sílabas que una voz sintética lee mal sueltas: h muda, rr inicial y «dra» (abreviatura de doctora)
+async function di(t){const yo=calla();await pausa(60);if(yo==turno)await emite(t)}
+// Con la voz del iPad, sílabas que lee mal sueltas: h muda, rr inicial y «dra» (abreviatura de doctora)
 const SUENA={A:'a',ha:'a',hi:'i',rre:'re',dra:'drá'};
 const silabasDe=w=>PAL[w]?PAL[w][1].split('-'):[w];
+const diSilaba=async(w,i)=>{const x=silabasDe(w)[i],B=await miVoz();return emite(SUENA[x]||x,B?.s[w]?.[i])};
 // Resalta y dice cada sílaba, hace una pausa y remata con la palabra entera. grupos: elementos de cada sílaba
 async function silabea(w,grupos,todo,dibujo){
  const yo=calla(),sil=silabasDe(w),va=()=>yo==turno&&todo.isConnected;todo.classList.remove('junta');grupos.flat().forEach(e=>e.classList.remove('suena'));
- await pausa(350);
+ // Todo listo antes de empezar, para que la luz y el sonido vayan a la vez
+ const B=await miVoz();if(B)await Promise.all([...(B.s[w]||[]),claveVoz(w)].filter(k=>B.i[k]).map(k=>clip(B,k).catch(()=>0)));
+ const hueco=HUECO[S.aj.vel]||400;await pausa(300);
  if(sil.length>1)for(let i=0;i<sil.length;i++){
   if(!va())return false;grupos[i].forEach(e=>e.classList.add('suena'));
-  await Promise.all([emite(SUENA[sil[i]]||sil[i]),pausa(750)]);if(va())await pausa(150);grupos[i].forEach(e=>e.classList.remove('suena'));if(va())await pausa(380);
+  await Promise.all([diSilaba(w,i),pausa(480)]);if(va())await pausa(90);grupos[i].forEach(e=>e.classList.remove('suena'));if(va())await pausa(hueco);
  }
  if(!va())return false;await pausa(250);if(!va())return false;
  todo.classList.add('junta');if(dibujo){dibujo.classList.remove('bota2');void dibujo.offsetWidth;dibujo.classList.add('bota2')}
@@ -396,8 +430,7 @@ async function eco(w,muda){
 }
 
 
-let ac=null;
-function nota(f,t=0,d=.16,v=.12,tipo='triangle'){if(S.aj.son!='si')return;try{ac??=new (self.AudioContext||self.webkitAudioContext)();if(ac.state!='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,a);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d)}catch{}}
+function nota(f,t=0,d=.16,v=.12,tipo='triangle'){if(S.aj.son!='si')return;try{contexto();const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,a);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d)}catch{}}
 const ESCALA=[523,587,659,784,880,1047,1175,1319,1568],suena_=n=>nota(ESCALA[Math.min(n,8)]),fanfarria=()=>[0,2,3,5].forEach((n,i)=>nota(ESCALA[n],i*.11,.3)),toc=()=>nota(210,0,.12,.1,'sine');
 const ES_=new Path2D(SELLOS[0][1]),CI_=new Path2D('M-.6 0A.6.6 0 1 0 .6 0A.6.6 0 1 0-.6 0Z');
 function confeti(){
@@ -669,7 +702,7 @@ function ordena(w){
  repite=()=>silabea(w,grupos,caj,dib).then(()=>{if(!listo)caj.classList.remove('junta')});
  // La sílaba que toca: suena y se iluminan sus casillas
  const cual=()=>{let q=0;return sil.findIndex(s=>(q+=piezas(s).length)>n)};
- const unaSilaba=async i=>{const yo=calla();grupos[i].forEach(e=>e.classList.add('suena'));await pausa(80);if(yo==turno)await Promise.all([emite(SUENA[sil[i]]||sil[i]),pausa(700)]);grupos[i].forEach(e=>e.classList.remove('suena'))};
+ const unaSilaba=async i=>{const yo=calla();grupos[i].forEach(e=>e.classList.add('suena'));await pausa(80);if(yo==turno)await Promise.all([diSilaba(w,i),pausa(600)]);grupos[i].forEach(e=>e.classList.remove('suena'))};
  const acaba=async()=>{listo=true;P.orden=1;guarda('w',w);pinFases();await pausa(250);if(!caj.isConnected)return;fi.replaceChildren();const ok=await silabea(w,grupos,caj,dib);if(!caj.isConnected)return;
   fi.replaceChildren(cursiva(w));orden('Así se escribe a mano',0,w);lee=()=>di('Así se escribe a mano.');boton('Vamos a escribir',sigue,1,fig('traza',1));if(ok)lee()};
  fi.append(...t.map(l=>{const b=el('button',{textContent:l});b.onclick=()=>{if(listo)return;
@@ -839,7 +872,7 @@ function panel(){
   if(!g.w||!g.e||!Object.values(g.w).every(p=>lista(p.d)&&lista(p.ink))||!Object.values(g.e).every(p=>lista(p.ink)))throw 0;
   S={aj:{...S.aj,...g.aj},w:g.w,e:g.e};for(const w of Object.keys(PAL))localStorage.removeItem(MK+w);for(const k in minis)delete minis[k];guarda('aj');d.close();ir({n:'inicio'})}catch{abre.textContent='Ese archivo no sirve'}};
  d.replaceChildren(el('div',{className:'cab'},el('h2',{textContent:'Para adultos',id:'pt'}),x),el('h3',{textContent:'Ajustes'}),
-  el('div',{className:'aj'},sel('mano','Mano',[['d','Diestra'],['z','Zurda']]),sel('entrada','Escribe con',[['auto','Dedo o Apple Pencil'],['lapiz','Solo Apple Pencil']]),sel('voz','Voz',[['si','Activada'],['no','Apagada']]),sel('vel','Velocidad de la voz',[['muylenta','Muy lenta'],['lenta','Lenta'],['normal','Normal']]),...(vs.length>1?[sel('quien','Qué voz',[['','Automática'],...vs.map(v=>[v.voiceURI,v.name+(/ES$/i.test(v.lang)?'':' ('+v.lang+')')])])]:[]),sel('mem','Ayudas en «De memoria»',[['pide','Si las pide'],['siempre','Siempre con puntos'],['no','Sin ayudas']]),sel('son','Efectos de sonido',[['si','Activados'],['no','Apagados']]),sel('min','Avisar para descansar',[[10,'A los 10 minutos'],[15,'A los 15 minutos'],[20,'A los 20 minutos'],[0,'No avisar']])),el('div',{className:'prueba'},pb,pr),
+  el('div',{className:'aj'},sel('mano','Mano',[['d','Diestra'],['z','Zurda']]),sel('entrada','Escribe con',[['auto','Dedo o Apple Pencil'],['lapiz','Solo Apple Pencil']]),sel('voz','Voz',[['si','Activada'],['no','Apagada']]),sel('loc','Quién habla',[['dora','Voz de mujer'],['alex','Voz de hombre'],['ipad','La voz del iPad']]),sel('vel','Velocidad de la voz',[['muylenta','Muy lenta'],['lenta','Lenta'],['normal','Normal']]),...(vs.length>1&&S.aj.loc=='ipad'?[sel('quien','Voz del iPad',[['','Automática'],...vs.map(v=>[v.voiceURI,v.name+(/ES$/i.test(v.lang)?'':' ('+v.lang+')')])])]:[]),sel('mem','Ayudas en «De memoria»',[['pide','Si las pide'],['siempre','Siempre con puntos'],['no','Sin ayudas']]),sel('son','Efectos de sonido',[['si','Activados'],['no','Apagados']]),sel('min','Avisar para descansar',[[10,'A los 10 minutos'],[15,'A los 15 minutos'],[20,'A los 20 minutos'],[0,'No avisar']])),el('div',{className:'prueba'},pb,pr),
   el('h3',{textContent:'Qué ha escrito de memoria'}),hechas.length?reg:el('p',{textContent:'Aún no hay palabras. Aparecerán aquí con su letra.'}),
   el('p',{textContent:estado+' Los contadores orientan la prueba; no son una evaluación.',style:'font-size:15px'}),el('div',{className:'acc'},copia,abre,fich,cop),el('h3',{textContent:'Empezar de nuevo'}),el('div',{className:'acc',style:'margin-top:0'},...temas),el('div',{className:'acc',style:'margin-top:10px'},bor,...rec));
  if(!d.open)d.showModal();d.scrollTop=0;
