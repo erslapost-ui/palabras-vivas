@@ -162,7 +162,8 @@ h1,h2,.b,.tit{font-family:"Londrina Solid","Trebuchet MS",sans-serif;font-weight
 #taller{background-image:linear-gradient(#dcae6bb3,#d29d58b3),url(img/f_mesa.webp)}
 #utiles{background:var(--papel) var(--pt);border-radius:16px 22px 15px 20px;box-shadow:0 2px 0 #3d214040,0 10px 22px #3d214055;padding:8px 6px;align-self:center;max-height:100%}
 #paleta{position:absolute;z-index:4;inset:auto 0 10px;margin:auto;width:fit-content;max-width:98%;background:var(--papel) var(--pt);border:3px solid var(--tinta);border-radius:20px 26px 18px 24px;box-shadow:0 12px 28px #3d214088;padding:12px;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px}
-#paleta button{width:min(56px,6.1vw);aspect-ratio:1;padding:0;border:3px solid var(--tinta);border-radius:52% 48% 46% 54%/48% 54% 46% 52%;background:var(--co)}
+#paleta button{width:min(56px,5.5vw);aspect-ratio:1;padding:0;border:3px solid var(--tinta);border-radius:52% 48% 46% 54%/48% 54% 46% 52%;background:var(--co)}
+#paleta button.nada,#hoja canvas.lienzo.cuadros{background:conic-gradient(#d9cfe0 25%,#fffbf2 0 50%,#d9cfe0 0 75%,#fffbf2 0) 0 0/28px 28px}
 #paleta button:active{transform:scale(1.15)}#paleta button[aria-pressed=true]{box-shadow:0 0 0 4px var(--papel),0 0 0 8px var(--rojo)}
 .cr.mas{display:grid;place-items:center}.cr.mas .fig{position:absolute;right:8px;top:50%;width:50px;height:50px;margin-top:-25px}
 .t .fig{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}.t[disabled]{opacity:.3}.t .voltea{transform:scaleX(-1)}
@@ -455,24 +456,24 @@ function cera(c,col){ // textura de cera: el mismo grano siempre, para que el di
  if(!grano[col]){const t=el('canvas',{width:120,height:120}),x=t.getContext('2d'),d=x.createImageData(120,120),n=parseInt(col.slice(1),16);for(let i=0;i<14400;i++){const a=azar(i),b=azar((i/3|0)+5000);d.data.set([n>>16,n>>8&255,n&255,a*.6+b*.4<.24?40:a<.4?190:255],i*4)}x.putImageData(d,0,0);grano[col]=t}
  return c.createPattern(grano[col],'repeat');
 }
-function sello(c,i,col,x,y,r){if(i>9){const f=pegaImg[PEGA[i-10]];if(f)cabe(c,f,x,y,r*2.6,r*2.6);return}c.save();c.translate(x,y);c.scale(r,r);c.lineWidth=.2;c.lineJoin='round';c.strokeStyle=TINTA;c.fillStyle=i==4?'#fff':col;const p=new Path2D(SELLOS[i][1]);c.fill(p);c.stroke(p);if(i==4){c.fillStyle=TINTA;c.beginPath();c.ellipse(.1,.08,.48,.6,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(-.06,-.18,.18,0,7);c.fill()}c.restore()}
-// Un trazo guardado: [color | null (goma), grosor, puntos, herramienta, sello]
+function sello(c,i,col,x,y,r){c.save();if(!col)c.globalCompositeOperation='destination-out';if(i>9){const f=pegaImg[PEGA[i-10]];if(f)cabe(c,f,x,y,r*2.6,r*2.6);c.restore();return}c.translate(x,y);c.scale(r,r);c.lineWidth=.2;c.lineJoin='round';c.strokeStyle=TINTA;c.fillStyle=i==4?'#fff':col||'#000';const p=new Path2D(SELLOS[i][1]);c.fill(p);c.stroke(p);if(i==4&&col){c.fillStyle=TINTA;c.beginPath();c.ellipse(.1,.08,.48,.6,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(-.06,-.18,.18,0,7);c.fill()}c.restore()}
+// Un trazo guardado: [color | null (goma o color transparente), grosor, puntos, herramienta, sello]
 function trazo(c,[col,a,p,h='r',n=0]){
  if(h=='f')return rellena(c.canvas,p[0],p[1],col);
  if(h=='s')return sello(c,n,col,p[0],p[1],a);
  c.save();c.lineCap=c.lineJoin='round';c.lineWidth=a;c.strokeStyle=col||'#000';
  if(!col)c.globalCompositeOperation='destination-out';
- if(h=='c')c.strokeStyle=cera(c,col);
+ if(h=='c')c.strokeStyle=cera(c,col||'#000000');
  if(h=='a'){c.lineWidth=a*1.9;c.globalAlpha=.32;linea(c,p);c.lineWidth=a*1.4;c.globalAlpha=.3}
  if(h=='p')c.globalAlpha=.45;
  linea(c,p);
- if(h=='p'){c.globalAlpha=1;let k=0;const cs=[col,'#fff','#fff3a8',col];for(let i=0;i<p.length;i+=2){const x0=p[i],y0=p[i+1],x1=p[i+2]??x0,y1=p[i+3]??y0,m=Math.max(1,Math.hypot(x1-x0,y1-y0)*a/160|0);for(let j=0;j<m;j++,k++){const q=azar(k+j*.1),g=azar(k+900)*6.28,r=Math.sqrt(azar(k+1800))*a*.55;c.fillStyle=cs[k%4];c.beginPath();c.arc(x0+(x1-x0)*q+Math.cos(g)*r,y0+(y1-y0)*q+Math.sin(g)*r,1.5+azar(k+77)*a*.09,0,7);c.fill()}}}
+ if(h=='p'){c.globalAlpha=1;let k=0;const cs=col?[col,'#fff','#fff3a8',col]:['#000','#000','#000','#000'];for(let i=0;i<p.length;i+=2){const x0=p[i],y0=p[i+1],x1=p[i+2]??x0,y1=p[i+3]??y0,m=Math.max(1,Math.hypot(x1-x0,y1-y0)*a/160|0);for(let j=0;j<m;j++,k++){const q=azar(k+j*.1),g=azar(k+900)*6.28,r=Math.sqrt(azar(k+1800))*a*.55;c.fillStyle=cs[k%4];c.beginPath();c.arc(x0+(x1-x0)*q+Math.cos(g)*r,y0+(y1-y0)*q+Math.sin(g)*r,1.5+azar(k+77)*a*.09,0,7);c.fill()}}}
  c.restore();
 }
 // Relleno que tolera líneas sin cerrar del todo: cierra huecos pequeños antes de extender el color
 function rellena(cv,lx,ly,hex){
  const c=cv.getContext('2d',{willReadFrequently:true}),W=cv.width,H=cv.height,q=c.getTransform().a,im=c.getImageData(0,0,W,H),d=im.data,N=W*H;
- let sx=Math.min(W-1,Math.max(0,lx*q|0)),sy=Math.min(H-1,Math.max(0,ly*q|0)),s=(sy*W+sx)*4;const [r0,g0,b0,a0]=[d[s],d[s+1],d[s+2],d[s+3]];
+ let sx=Math.min(W-1,Math.max(0,lx*q|0)),sy=Math.min(H-1,Math.max(0,ly*q|0)),s=(sy*W+sx)*4;const [r0,g0,b0,a0]=[d[s],d[s+1],d[s+2],d[s+3]];if(!hex&&a0<60)return;
  const b=new Uint8Array(N);for(let i=0,k=0;i<N;i++,k+=4){const a=d[k+3];b[i]=a0<60?a>110:a<60||Math.abs(d[k]-r0)+Math.abs(d[k+1]-g0)+Math.abs(d[k+2]-b0)>110?1:0}
  const ancha=(m,r)=>{const t=new Uint8Array(N),o=new Uint8Array(N);
   for(let y=0;y<H;y++){let u=-99;const f=y*W;for(let x=0;x<W;x++){if(m[f+x])u=x;if(x-u<=r)t[f+x]=1}u=1e6;for(let x=W-1;x>=0;x--){if(m[f+x])u=x;if(u-x<=r)t[f+x]=1}}
@@ -482,7 +483,12 @@ function rellena(cv,lx,ly,hex){
  const R=new Uint8Array(N),pila=[i0];
  while(pila.length){let i=pila.pop();if(R[i]||B[i])continue;const f=i-i%W;let x=i;while(x>f&&!B[x-1]&&!R[x-1])x--;let ar=0,ab=0;
   for(;x<f+W&&!B[x]&&!R[x];x++){R[x]=1;const u=x-W,v=x+W;if(u>=0){if(!B[u]&&!R[u]){if(!ar)pila.push(u);ar=1}else ar=0}if(v<N){if(!B[v]&&!R[v]){if(!ab)pila.push(v);ab=1}else ab=0}}}
- const E=ancha(R,r+1),F=ancha(E,3),n=parseInt(hex.slice(1),16),cr=n>>16,cg=n>>8&255,cb=n&255;
+ const E=ancha(R,r+1);
+ if(!hex){ // color transparente: vacía la zona y suaviza el reborde de color que queda junto a las líneas
+  const Z=new Uint8Array(N);for(let i=0;i<N;i++)if(E[i]&&!b[i]){Z[i]=1;d[i*4+3]=0}
+  const J=ancha(Z,1);for(let i=0,k=0;i<N;i++,k+=4)if(J[i]&&!Z[i]&&d[k+3]&&Math.abs(d[k]-r0)+Math.abs(d[k+1]-g0)+Math.abs(d[k+2]-b0)<230)d[k+3]*=.45;
+  return c.putImageData(im,0,0)}
+ const F=ancha(E,3),n=parseInt(hex.slice(1),16),cr=n>>16,cg=n>>8&255,cb=n&255;
  for(let i=0,k=0;i<N;i++,k+=4){if(E[i]&&!b[i]){d[k]=cr;d[k+1]=cg;d[k+2]=cb;d[k+3]=255}else if(F[i]&&d[k+3]<255&&d[k+3]>0){const a=d[k+3]/255;d[k]=d[k]*a+cr*(1-a);d[k+1]=d[k+1]*a+cg*(1-a);d[k+2]=d[k+2]*a+cb*(1-a);d[k+3]=255}}
  c.putImageData(im,0,0);
 }
@@ -517,6 +523,7 @@ const base=(W,H,q)=>{const cv=el('canvas',{width:W*q,height:H*q}),c=cv.getContex
 /* ---------- Cuaderno: ceras, herramientas y guía ---------- */
 const ut={h:'r',c:7,a:1,s:0};
 function cuaderno(lista,W,H,{libre=true,fondo,guia,pluma,calco,cambia}){
+ if(ut.c<0)ut.c=7; // el transparente no se queda puesto de un dibujo a otro
  const q=libre?4/3:1.2,cc=base(W,H,q),aux=base(W,H,q),fotos=[],hist=[],futuro=[];let v=null;
  const rehace=()=>{cc.save();cc.setTransform(1,0,0,1,0,0);cc.clearRect(0,0,W*q,H*q);cc.restore();lista.forEach(t=>trazo(cc,t))};rehace();if(lista.some(t=>t[4]>9))sellosListos.then(()=>{rehace();L.pide()});
  const L=lienzo((w,h)=>{const k=Math.min((w-12)/W,(h-18)/H);return{k,w:W*k,h:H*k,ox:0,oy:0}},c=>{
@@ -527,26 +534,28 @@ function cuaderno(lista,W,H,{libre=true,fondo,guia,pluma,calco,cambia}){
  const mete=(t,re)=>{if(!re)futuro.length=0;hist.push(0);if(fotos.length>5)fotos.shift();const f=el('canvas',{width:cc.canvas.width,height:cc.canvas.height});f.getContext('2d').drawImage(cc.canvas,0,0);fotos.push(f);lista.push(t);trazo(cc,t);L.pide();cambia();botones()};
  const gr=()=>libre?[7,17,44][ut.a]:7;
  entrada(L.cv,{log:(x,y)=>L.log(x,y),
-  ini:(x,y)=>{$('sellos')?.remove();$('paleta')?.remove();const p=[x|0,y|0],col=libre?COL[ut.c]:COL[0];if(libre&&ut.h=='f'){toc();return mete([col,0,p,'f'])}if(libre&&ut.h=='s'){suena_(ut.s+2);return mete([col,[40,72,120][ut.a],p,'s',ut.s])}v=libre?[ut.h=='g'?null:col,ut.h=='g'?gr()*1.6:gr(),p,ut.h=='g'?'r':ut.h]:[col,7,p];L.pide()},
+  ini:(x,y)=>{$('sellos')?.remove();$('paleta')?.remove();const p=[x|0,y|0],col=libre?COL[ut.c]||null:COL[0];if(libre&&ut.h=='f'){toc();return mete([col,0,p,'f'])}if(libre&&ut.h=='s'){suena_(ut.s+2);return mete([col,[40,72,120][ut.a],p,'s',ut.s])}v=libre?[ut.h=='g'?null:col,ut.h=='g'?gr()*1.6:gr(),p,ut.h=='g'?'r':ut.h]:[col,7,p];L.pide()},
   mueve:(x,y)=>{if(!v)return;const p=v[2];if(Math.hypot(x-p[p.length-2],y-p[p.length-1])>4){p.push(x|0,y|0);L.pide()}},
   fin:()=>{if(v){const t=v;v=null;mete(t)}},quita:()=>{v=null;L.pide()}});
  $('mesa').classList.toggle('util',libre);const u=$('utiles');
  if(libre){
   const cs=COL.slice(0,12).map((k,i)=>{const b=el('button',{className:'cr',ariaLabel:'Color '+(i+1),innerHTML:`<img class="ho" src="img/cera${i}h.webp" alt=""><img class="ve" src="img/cera${i}.webp" alt="">`});b.onclick=()=>{ut.c=i;if(ut.h=='g')ut.h='r';toc();marca()};return b});
-  const tenida=(c,v)=>{const m=el('img',{className:v?'ve':'ho',alt:''});carga(`img/cera1${v?'':'h'}.webp`).then(i=>{const [a,b]=medida(i),t=el('canvas',{width:a,height:b}),x=t.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='multiply';x.fillStyle=c;x.fillRect(0,0,a,b);x.globalCompositeOperation='destination-in';x.drawImage(i,0,0);m.src=t.toDataURL()},()=>{});return m};
+  const tenida=(c,v)=>{const m=el('img',{className:v?'ve':'ho',alt:''});carga(`img/cera1${v?'':'h'}.webp`).then(i=>{const [a,b]=medida(i),t=el('canvas',{width:a,height:b}),x=t.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='multiply';if(c){x.fillStyle=c;x.fillRect(0,0,a,b)}else{const l=Math.min(a,b)/4;x.fillStyle='#b3a1c4';for(let i=0;i*l<a;i++)for(let j=0;j*l<b;j++)if((i+j)%2)x.fillRect(i*l,j*l,l+1,l+1)}x.globalCompositeOperation='destination-in';x.drawImage(i,0,0);m.src=t.toDataURL()},()=>{});return m};
+  // Color transparente: vale con todas las herramientas. Mientras está puesto, el papel se ve a cuadros donde no hay nada
+  const nada=el('button',{className:'cr nada_',ariaLabel:'Color transparente'},tenida(null),tenida(null,1)),ponNada=()=>{ut.c=-1;if(ut.h=='g')ut.h='r';marca();if(cuaderno.dicho)toc();else{cuaderno.dicho=true;di('Color transparente. Con el cubo, borra el fondo.')}};nada.onclick=ponNada;
   // Las tres últimas elegidas de la paleta se quedan a mano como ceras
   const extra=()=>{document.querySelectorAll('#ceras .ex3').forEach(b=>b.remove());(S.aj.rec||[]).filter(c=>COL.includes(c)).forEach(c=>{const b=el('button',{className:'cr ex3',ariaLabel:'Mi color'},tenida(c),tenida(c,1));b.c=COL.indexOf(c);b.onclick=()=>{ut.c=b.c;if(ut.h=='g')ut.h='r';toc();marca()};mas.before(b)})};
   const mas=el('button',{className:'cr mas',ariaLabel:'Más colores',innerHTML:fig('paleta')});mas.onclick=()=>{const ya=$('paleta');toc();cierra();if(ya)return;
    const d=el('div',{id:'paleta',role:'group',ariaLabel:'Todos los colores'});for(const [n,...t] of PALETA)t.forEach((c,i)=>{const b=el('button',{ariaLabel:n+' '+(i+1)}),k=COL.indexOf(c);b.style.setProperty('--co',c);b.setAttribute('aria-pressed',k==ut.c&&ut.h!='g');
-    b.onclick=()=>{ut.c=k;if(ut.h=='g')ut.h='r';suena_(i+2);if(k>11&&!S.aj.rec.includes(c)){S.aj.rec=[...S.aj.rec,c].slice(-3);guarda('aj');extra()}marca()};d.append(b)});$('hoja').append(d)};
+    b.onclick=()=>{ut.c=k;if(ut.h=='g')ut.h='r';suena_(i+2);if(k>11&&!S.aj.rec.includes(c)){S.aj.rec=[...S.aj.rec,c].slice(-3);guarda('aj');extra()}marca()};d.append(b)});const z=el('button',{className:'nada',ariaLabel:'Color transparente'});z.setAttribute('aria-pressed',ut.c<0&&ut.h!='g');z.onclick=ponNada;d.append(z);$('hoja').append(d)};
   const cierra=()=>{$('sellos')?.remove();$('paleta')?.remove()},abre=()=>{const d=el('div',{id:'sellos',role:'group',ariaLabel:'Elegir sello'});
-   for(let i=0;i<15;i++){const n=i<5?i:i+5,b=el('button',{ariaLabel:'Sello: '+(i<5?SELLOS[i][0]:PEGA[i-5])});if(i<5){const x=el('canvas',{width:124,height:124});sello(x.getContext('2d'),i,COL[ut.c==1?4:ut.c],62,62,46);b.append(x)}else b.innerHTML=foto(PEGA[i-5]);b.onclick=()=>{ut.s=n;suena_(i%8);cierra()};d.append(b)}
+   for(let i=0;i<15;i++){const n=i<5?i:i+5,b=el('button',{ariaLabel:'Sello: '+(i<5?SELLOS[i][0]:PEGA[i-5])});if(i<5){const x=el('canvas',{width:124,height:124});sello(x.getContext('2d'),i,ut.c<0?'#d9cfe0':COL[ut.c==1?4:ut.c],62,62,46);b.append(x)}else b.innerHTML=foto(PEGA[i-5]);b.onclick=()=>{ut.s=n;suena_(i%8);cierra()};d.append(b)}
    $('hoja').append(d)};
   const hs=Object.entries(HER).map(([k,n])=>{const b=el('button',{className:'t',ariaLabel:n,innerHTML:foto('h_'+k)});b.dataset.h=k;b.onclick=()=>{const ya=$('sellos');ut.h=k;toc();marca();if(k=='s'&&!ya)abre()};return b});
   const ta=el('button',{className:'t gr'},el('i'));ta.onclick=()=>{ut.a=(ut.a+1)%3;toc();marca()};
-  const marca=()=>{cierra();cs.forEach((b,i)=>b.setAttribute('aria-pressed',i==ut.c&&ut.h!='g'));document.querySelectorAll('#ceras .ex3').forEach(b=>b.setAttribute('aria-pressed',b.c==ut.c&&ut.h!='g'));hs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==ut.h));
+  const marca=()=>{cierra();L.cv.classList.toggle('cuadros',ut.c<0&&ut.h!='g');nada.setAttribute('aria-pressed',ut.c<0&&ut.h!='g');cs.forEach((b,i)=>b.setAttribute('aria-pressed',i==ut.c&&ut.h!='g'));document.querySelectorAll('#ceras .ex3').forEach(b=>b.setAttribute('aria-pressed',b.c==ut.c&&ut.h!='g'));hs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==ut.h));
    const z=10+ut.a*11;ta.firstChild.style.cssText=`width:${z}px;height:${z}px`;ta.ariaLabel='Grosor: '+['fino','medio','gordo'][ut.a]};
-  cuaderno.marca=marca;$('ceras').append(...cs,mas);extra();marca();u.append(...hs,ta);
+  cuaderno.marca=marca;$('ceras').append(...cs,nada,mas);extra();marca();u.append(...hs,ta);
  }
  const util=(n,h,f)=>{const b=el('button',{className:'t',ariaLabel:n,innerHTML:h});b.onclick=()=>{$('sellos')?.remove();$('paleta')?.remove();f();L.pide();cambia();botones()};return b};
  const vuelve=f=>{cc.save();cc.setTransform(1,0,0,1,0,0);cc.globalCompositeOperation='copy';cc.drawImage(f,0,0);cc.restore()};

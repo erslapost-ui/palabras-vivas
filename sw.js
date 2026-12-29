@@ -1,6 +1,6 @@
 // Guarda la app entera en el iPad para jugar sin conexión.
 // VERSION y ARCHIVOS los escribe herramientas/version.mjs: no editar a mano.
-const VERSION = '58c3976ddd';
+const VERSION = '41323b662a';
 const ARCHIVOS = [
   "index.html",
   "arte.js",
