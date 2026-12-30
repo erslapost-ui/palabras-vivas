@@ -50,7 +50,9 @@ h1,h2,.b,.tit{font-family:"Londrina Solid","Trebuchet MS",sans-serif;font-weight
 #inicio header{display:flex;align-items:center;justify-content:center;position:relative;min-height:74px}
 #inicio h1{margin:0;font-size:clamp(46px,9.4vmin,92px);line-height:.95;color:#fff8ec;-webkit-text-stroke:14px var(--tinta);paint-order:stroke fill;transform:rotate(-1.6deg)}
 #inicio h1 span{color:var(--miel)}
-#niveles{position:absolute;left:0;top:50%;transform:translateY(-50%)}#niveles button{--co:#ffe9b0;min-height:62px;padding-right:12px;font-size:18px}#niveles button:nth-child(2){--co:#f3b8c4}#niveles button .fig{width:48px;height:48px}
+#niveles{position:absolute;left:0;top:50%;transform:translateY(-50%)}#niveles button{--co:#ffe9b0;min-height:62px;padding-right:12px;font-size:18px}#niveles button:nth-child(2){--co:#f3b8c4}#niveles button:nth-child(3){--co:#cdb9f0}#niveles i{font-style:normal}
+@media (orientation:landscape){#niveles i{display:none}#niveles button{font-size:26px;padding-right:18px}}
+@media (max-width:1100px) and (orientation:landscape){#inicio #niveles button{font-size:24px;min-width:0;padding-right:12px}#inicio header h1{font-size:46px}#niveles{gap:4px}}#niveles button .fig{width:48px;height:48px}
 .mundos.cinco{grid-template-columns:repeat(6,1fr)}.mundos.cinco>*{grid-column:span 2}.mundos.cinco>:nth-child(4){grid-column:2/span 2}
 @media (max-width:1240px) and (orientation:landscape){#inicio h1{font-size:clamp(40px,8vmin,64px)}}
 #adultos{position:absolute;right:0;top:4px}
@@ -271,7 +273,27 @@ const PAL={sol:['un','sol'],luna:['una','lu-na'],alien:['un','a-lien'],planeta:[
  nereida:['una','ne-rei-da','la ninfa del mar'],'dríade':['una','drí-a-de','la ninfa de los árboles'],'náyade':['una','ná-ya-de','la ninfa de los ríos'],aura:['un','au-ra','la ninfa del viento'],
  dragones:['unos','dra-go-nes','uno rojo y otro verde'],princesa:['una','prin-ce-sa','en su torre'],caballero:['un','ca-ba-lle-ro','con su armadura'],espada:['una','es-pa-da','clavada en la piedra'],rescate:['un','res-ca-te','el caballero en la torre de la princesa'],
  fuego:['el','fue-go','una criatura de llamas'],agua:['el','a-gua','una criatura de olas'],tierra:['la','tie-rra','una criatura de rocas'],aire:['el','ai-re','una criatura de viento'],
- Atenea:['a','A-te-ne-a','la diosa de la sabiduría'],'Poseidón':['a','Po-sei-dón','el dios del mar'],'Hércules':['a','Hér-cu-les','el héroe más fuerte'],Perseo:['a','Per-se-o','el héroe de las sandalias con alas']};
+ Atenea:['a','A-te-ne-a','la diosa de la sabiduría'],'Poseidón':['a','Po-sei-dón','el dios del mar'],'Hércules':['a','Hér-cu-les','el héroe más fuerte'],Perseo:['a','Per-se-o','el héroe de las sandalias con alas'],
+ // Nivel 3: monstruos y dioses. «Hidra» es aquí el nombre propio del monstruo del mito.
+ 'Medusa':['a','Me-du-sa','la del pelo de serpientes'],
+ 'Hidra':['a la','Hi-dra','el dragón de muchas cabezas'],
+ 'Cerbero':['a','Cer-be-ro','el perro de tres cabezas'],
+ 'Equidna':['a','E-quid-na','la madre de los monstruos'],
+ 'kraken':['un','kra-ken','el gigante del mar'],
+ 'Hades':['a','Ha-des','el rey del inframundo'],
+ 'Perséfone':['a','Per-sé-fo-ne','la reina de la primavera'],
+ 'Caronte':['a','Ca-ron-te','el barquero'],
+ 'fantasma':['un','fan-tas-ma','muy simpático'],
+ 'Zeus':['a','Zeus','el rey de los dioses'],
+ 'Hera':['a','He-ra','la reina de los dioses'],
+ 'Afrodita':['a','A-fro-di-ta','la diosa del amor'],
+ 'Apolo':['a','A-po-lo','el dios de la música'],
+ 'Artemisa':['a','Ar-te-mi-sa','la diosa de los bosques'],
+ 'Ra':['a','Ra','el dios del sol'],
+ 'Isis':['a','I-sis','la diosa de las alas'],
+ 'Anubis':['a','A-nu-bis','el dios chacal'],
+ 'Horus':['a','Ho-rus','el dios halcón'],
+ 'Bastet':['a','Bas-tet','la diosa gata']};
 const ESC={
  espacio:{n:'Espacio',c:'#2a1d5c',g:'alien',p:{sol:[17,22],luna:[82,22],alien:[30,68],planeta:[72,68]},x:{cohete:[50,17],satelite:[50,56]},m:[['Pon el alien en la luna.','alien','luna'],['Pon el sol en el planeta.','sol','planeta']]},
  mar:{n:'Piratas',c:'#1f8d95',g:'loro',p:{isla:[19,22],mapa:[81,22],pulpo:[27,69],loro:[74,69]},x:{barco:[50,46],cangrejo:[50,92]},m:[['Pon el loro en el mapa.','loro','mapa'],['Pon el pulpo en la isla.','pulpo','isla']]},
@@ -281,7 +303,11 @@ const ESC={
  ninfas:{v:2,n:'Ninfas',c:'#1f6f73',g:'nereida',p:{'dríade':[17,22],aura:[83,22],'náyade':[28,69],nereida:[74,69]},x:{cervatillo:[50,24],rana:[51,86]},m:[['Lleva a la nereida con la náyade.','nereida','náyade'],['Lleva a la dríade con el aura.','dríade','aura']]},
  castillo:{v:2,n:'Caballeros',c:'#4c6b2f',g:'caballero',p:{dragones:[17,22],princesa:[83,22],caballero:[17,71],espada:[50,71],rescate:[83,71]},x:{caballo:[50,24]},m:[['Lleva al caballero con la princesa.','caballero','princesa'],['Pon la espada con los dragones.','espada','dragones']]},
  elementos:{v:2,n:'Elementos',c:'#274b52',g:'fuego',p:{fuego:[17,22],aire:[83,22],tierra:[28,69],agua:[74,69]},x:{fenix:[50,22],cristal:[51,86]},m:[['Lleva el agua hasta el fuego.','agua','fuego'],['Lleva el aire hasta la tierra.','aire','tierra']]},
- heroes:{v:2,n:'Dioses y héroes',c:'#24457e',g:'Poseidón',p:{Atenea:[17,22],'Poseidón':[83,22],'Hércules':[28,69],Perseo:[74,69]},x:{troya:[50,26],anfora:[51,86]},m:[['Lleva a Hércules con Atenea.','Hércules','Atenea'],['Lleva a Perseo con Poseidón.','Perseo','Poseidón']]}};
+ heroes:{v:2,n:'Dioses y héroes',c:'#24457e',g:'Poseidón',p:{Atenea:[17,22],'Poseidón':[83,22],'Hércules':[28,69],Perseo:[74,69]},x:{troya:[50,26],anfora:[51,86]},m:[['Lleva a Hércules con Atenea.','Hércules','Atenea'],['Lleva a Perseo con Poseidón.','Perseo','Poseidón']]},
+ monstruos:{v:3,n:'Monstruos',c:'#3d3a72',g:'kraken',p:{'Medusa':[17,22],'kraken':[83,22],'Hidra':[17,71],'Cerbero':[50,71],'Equidna':[83,71]},x:{velero:[50,24]},m:[['Lleva a Cerbero con su madre Equidna.','Cerbero','Equidna'],['Lleva el kraken con la Hidra.','kraken','Hidra']]},
+ inframundo:{v:3,n:'El inframundo',c:'#4b2f73',g:'Hades',p:{'Hades':[17,22],'fantasma':[83,22],'Caronte':[28,69],'Perséfone':[74,69]},x:{brasero:[50,24],granada:[51,86]},m:[['Lleva a Perséfone con Hades.','Perséfone','Hades'],['Lleva el fantasma a la barca de Caronte.','fantasma','Caronte']]},
+ olimpo:{v:3,n:'Panteón griego',c:'#7a4a12',g:'Zeus',p:{'Zeus':[17,22],'Hera':[83,22],'Afrodita':[17,71],'Apolo':[50,71],'Artemisa':[83,71]},x:{rayo:[50,24]},m:[['Lleva a Apolo con su hermana Artemisa.','Apolo','Artemisa'],['Lleva a Hera con Zeus.','Hera','Zeus']]},
+ egipto:{v:3,n:'Dioses egipcios',c:'#8a3d1c',g:'Anubis',p:{'Ra':[17,22],'Isis':[83,22],'Horus':[17,71],'Anubis':[50,71],'Bastet':[83,71]},x:{escarabajo:[50,24]},m:[['Lleva a Horus con su madre Isis.','Horus','Isis'],['Lleva a Bastet con Anubis.','Bastet','Anubis']]}};
 const COL=['#2f2b33','#ffffff','#d9302c','#f9772a','#ffdf33','#45a03c','#4dbfb5','#2e6fc4','#7550a8','#f583b0','#fcc3a0','#8c4e2f'];
 // Paleta completa: cada fila de cuatro va de claro a oscuro. Los 12 primeros de COL son las ceras fijas.
 const PALETA=[['Rojo','#ffb3ad','#ff6b63','#d9302c','#9e1b1f'],['Rosa','#ffd3e2','#f583b0','#e0417f','#a3215c'],['Naranja','#ffd0a1','#ffa04d','#f9772a','#c9500f'],['Amarillo','#fff3a8','#ffdf33','#f2b90f','#b8860b'],
@@ -289,7 +315,7 @@ const PALETA=[['Rojo','#ffb3ad','#ff6b63','#d9302c','#9e1b1f'],['Rosa','#ffd3e2'
  ['Crema y piel','#ffe6d2','#fcc3a0','#e8a87c','#c68658'],['Marrón claro','#ecd3b0','#d2a672','#b98550','#a5612d'],['Marrón oscuro','#8c4e2f','#6b3a20','#4a2614','#2f180d'],['Gris','#ffffff','#cfccd3','#85808b','#2f2b33']];
 for(const [,...t] of PALETA)for(const c of t)if(!COL.includes(c))COL.push(c);
 // Ilustraciones pintadas con Gemini, recortadas como pegatinas
-const arch=w=>'img/'+w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'.webp';
+const arch=w=>'img/'+(w=='Hidra'?'hidra2':w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'.webp';
 const foto=(w,c='')=>`<img src="${arch(w)}" alt="" class="${c}" draggable="false">`;
 const ic=d=>`<svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const ICO={lapiz:foto('lapiz'),atras:foto('h_atras'),papelera:ic('M5 7h14M10 4h4M7 7l1 13h8l1-13'),
@@ -328,6 +354,7 @@ function fig(n,m){
   blanco:()=>p('M14 10H40L52 22V58H14Z','fill="#fff"')+p('M40 10V22H52','fill="#e9e2ea"')+p('M23 42L43 30M23 30L43 42','stroke="#d9302c" stroke-width="6"'),
   estrella1:()=>mv('<path d="M0-26L8-9L26-7L13 6L16 25L0 15L-16 25L-13 6L-26-7L-8-9Z" fill="#ffd21f"/>','1;1.1;1',1.8,'scale').replace('<g>','<g transform="translate(32 33)"><g>')+'</g>',
   estrella2:()=>[[20,24,'#ffd21f'],[44,42,'#ff9d1c']].map(([x,y,c],i)=>mv(`<path d="M0-26L8-9L26-7L13 6L16 25L0 15L-16 25L-13 6L-26-7L-8-9Z" fill="${c}" transform="scale(.72)"/>`,i?'1;1;1.12;1':'1;1.12;1;1',1.8,'scale').replace('<g>',`<g transform="translate(${x} ${y})"><g>`)+'</g>').join(''),
+  estrella3:()=>[[32,18,'#ffd21f'],[17,44,'#ff9d1c'],[47,44,'#f0607e']].map(([x,y,c],i)=>mv(`<path d="M0-26L8-9L26-7L13 6L16 25L0 15L-16 25L-13 6L-26-7L-8-9Z" fill="${c}" transform="scale(.6)"/>`,['1;1.14;1;1;1','1;1;1.14;1;1','1;1;1;1.14;1'][i],2.2,'scale').replace('<g>',`<g transform="translate(${x} ${y})"><g>`)+'</g>').join(''),
   libro:()=>'<image href="img/libro.webp" width="64" height="64"/>',borra:()=>'<image href="img/h_g.webp" width="64" height="64"/>',lapiz:()=>'<image href="img/lapiz.webp" width="64" height="64"/>',oir:()=>'<image href="img/oir.webp" width="64" height="64"/>'
  })[n]()}</svg>`;
 }
@@ -405,7 +432,7 @@ function emiteIpad(t){return new Promise(ok=>{
 })}
 async function di(t){const yo=calla();await pausa(60);if(yo==turno)await emite(t)}
 // Con la voz del iPad, sílabas que lee mal sueltas: h muda, rr inicial y «dra» (abreviatura de doctora)
-const SUENA={A:'a',ha:'a',hi:'i',rre:'re',dra:'drá'};
+const SUENA={A:'a',Ha:'a',He:'e',Ho:'o',Hi:'i',E:'e',I:'i',ha:'a',hi:'i',rre:'re',dra:'drá'};
 const silabasDe=w=>PAL[w]?PAL[w][1].split('-'):[w];
 const diSilaba=async(w,i)=>{const x=silabasDe(w)[i],B=await miVoz();return emite(SUENA[x]||x,B?.s[w]?.[i])};
 // Resalta y dice cada sílaba, hace una pausa y remata con la palabra entera. grupos: elementos de cada sílaba
@@ -619,10 +646,10 @@ function ir(v){
 const hechas_=e=>Object.keys(ESC[e].p).filter(w=>S.w[w]?.hecho).length;
 function inicio(){
  const carta=(i,bg,fig,tit,extra,lab,f)=>{const b=el('button',{ariaLabel:lab,innerHTML:`<span class="cinta"></span><span class="f"></span>${foto(fig,'p')}<span class="tit">${tit}${extra}</span>`});b.style.cssText=`--g:${giro(i)};--i:url(${bg})`;b.onclick=()=>{toc();f()};return b};
- const nv=S.aj.nivel==2?2:1,de=v=>Object.keys(ESC).filter(e=>(ESC[e].v||1)==v);
+ const nv=[2,3].includes(S.aj.nivel)?S.aj.nivel:1,de=v=>Object.keys(ESC).filter(e=>(ESC[e].v||1)==v);
  // Pestañas de nivel: estrellas para reconocerlas sin leer
- $('niveles').replaceChildren(...[1,2].map(v=>{const L=de(v),t=L.reduce((a,e)=>a+Object.keys(ESC[e].p).length,0),h=L.reduce((a,e)=>a+hechas_(e),0),b=el('button',{innerHTML:fig(v==1?'estrella1':'estrella2',v==nv)+`<span>Nivel ${v}</span>`,ariaLabel:`Nivel ${v}: ${h} de ${t} palabras`});b.setAttribute('aria-pressed',v==nv);b.onclick=()=>{toc();S.aj.nivel=v;guarda('aj');inicio();di('Nivel '+(v==1?'uno':'dos'))};return b}));
- $('mundos').classList.toggle('cinco',nv==2);
+ $('niveles').replaceChildren(...[1,2,3].map(v=>{const L=de(v),t=L.reduce((a,e)=>a+Object.keys(ESC[e].p).length,0),h=L.reduce((a,e)=>a+hechas_(e),0),b=el('button',{innerHTML:fig('estrella'+v,v==nv)+`<span><i>Nivel </i>${v}</span>`,ariaLabel:`Nivel ${v}: ${h} de ${t} palabras`});b.setAttribute('aria-pressed',v==nv);b.onclick=()=>{toc();S.aj.nivel=v;guarda('aj');inicio();di('Nivel '+['uno','dos','tres'][v-1])};return b}));
+ $('mundos').classList.toggle('cinco',nv>1);
  $('mundos').replaceChildren(...Object.entries(ESC).filter(([,E])=>(E.v||1)==nv).map(([k,E],i)=>{const n=hechas_(k),tot=Object.keys(E.p);return carta(i,`img/m_${k}.webp`,E.g,E.n,`<span class="pt">${tot.map((_,j)=>`<i class="${j<n?'on':''}"></i>`).join('')}</span>`,`${E.n}: ${n} de ${tot.length} palabras`,()=>{ir({n:'mural',e:k});di(E.n)})}),
   carta(5,'img/m_mesa.webp','libro','Mi libro','','Mi libro',()=>ir({n:'libro'})));
 }
@@ -660,7 +687,7 @@ function arrastra(b,w){
  const f=e=>{if(!o)return;const mov=Math.hypot(e.clientX-o[0],e.clientY-o[1]);o=null;arr=null;b.classList.remove('cog');
   const E=ESC[vista.e],X=esc(vista.e),[fr,a,z]=E.m[X.mis],r=b.getBoundingClientRect(),c=$('capa').getBoundingClientRect(),t=document.querySelector(`.h[data-w="${z}"]`).getBoundingClientRect();
   b.style.transform='';if(mov<12){di(w);elige(w);return}
-  if(w==a&&Math.hypot(r.x-t.x,r.y-t.y)<t.width*.8){const q=X.pos[z]||E.p[z];X.pos[a]=E.v==2?[q[0]+(q[0]<50?20:-20),q[1]+4]:[(r.x+r.width/2-c.x)/c.width*100,(r.y+r.height/2-c.y)/c.height*100];X.mis++;guarda('e',vista.e);confeti();di('¡Eso es! '+fr);mural()}
+  if(w==a&&Math.hypot(r.x-t.x,r.y-t.y)<t.width*.8){const q=X.pos[z]||E.p[z];X.pos[a]=E.v>1?[q[0]+(q[0]<50?20:-20),q[1]+4]:[(r.x+r.width/2-c.x)/c.width*100,(r.y+r.height/2-c.y)/c.height*100];X.mis++;guarda('e',vista.e);confeti();di('¡Eso es! '+fr);mural()}
   else{X.fallos++;guarda('e',vista.e);nota(180,0,.25,.1,'sine');$('mision').animate?.([{background:'#ffd21f'},{background:'#fffdf6'}],900);di('Lee otra vez.');rebus()}};
  b.addEventListener('pointerup',f);b.addEventListener('pointercancel',()=>{o=null;arr=null;b.style.transform=''});
 }
@@ -700,7 +727,7 @@ function dibuja(w){
 // Lápiz pintado con la punta en el punto z
 let puntaImg=null;carga('img/punta.webp').then(i=>puntaImg=i,()=>{});
 const lapicero=(c,z,h)=>{if(!puntaImg)return;const [a,b]=medida(puntaImg);c.drawImage(puntaImg,z[0]-h*.03,z[1]-h*.97,h*a/b,h)};
-const piezas=s=>s.match(/rr|ll|ch|./g);
+const piezas=s=>s.match(/rr|ll|ch|qu|./g);
 function ordena(w){
  const P=pal(w);let n=0,fallos=0,listo=false;orden('¿Con qué letras se escribe?',0,w);lee=()=>di(`¿Con qué letras se escribe ${w}?`);
  const caj=el('div',{className:'casillas'}),fi=el('div',{className:'fichas'}),sil=PAL[w][1].split('-'),U=sil.flatMap(piezas),grupos=[];

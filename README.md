@@ -2,7 +2,7 @@
 
 Juego para iPad que une dibujo y lectoescritura en español, para 6 y 7 años. Cada palabra se dibuja, se ordena, se traza en cursiva ligada y se escribe de memoria. Al terminarla, el dibujo cobra vida en su mundo y entra en «Mi libro».
 
-Tiene dos niveles: cinco mundos con 20 palabras cortas, y cuatro mundos con 17 palabras más largas, con tildes y nombres propios. Es un prototipo para uso familiar.
+Tiene tres niveles: cinco mundos con 20 palabras cortas; cuatro mundos con 17 palabras más largas, con tildes y nombres propios; y cuatro mundos con 19 monstruos y dioses (monstruos, inframundo, panteón griego y dioses egipcios). Es un prototipo para uso familiar.
 
 **Abrir la app:** https://erslapost-ui.github.io/palabras-vivas/
 
