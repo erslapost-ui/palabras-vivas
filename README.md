@@ -51,3 +51,7 @@ GitHub Pages publica la rama `main`. El iPad busca la versión nueva al volver a
 - Ilustraciones generadas con Gemini.
 - Voces sintetizadas con Kokoro-82M (licencia Apache 2.0), voces «ef_dora» y «em_alex». Las palabras y frases nuevas hay que grabarlas; mientras tanto las dice la voz del iPad.
 - Tipografías Andika y Londrina Solid. Los trazos de cursiva parten de Playwrite. Las licencias están en `fuentes/`.
+
+## Si una publicación se queda en cola
+
+En la pestaña Actions, abre la última ejecución, cancélala y vuelve a lanzarla. También sirve subir un cambio nuevo: GitHub crea otra publicación.
