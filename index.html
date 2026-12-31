@@ -50,10 +50,14 @@ h1,h2,.b,.tit{font-family:"Londrina Solid","Trebuchet MS",sans-serif;font-weight
 #inicio header{display:flex;align-items:center;justify-content:center;position:relative;min-height:74px}
 #inicio h1{margin:0;font-size:clamp(46px,9.4vmin,92px);line-height:.95;color:#fff8ec;-webkit-text-stroke:14px var(--tinta);paint-order:stroke fill;transform:rotate(-1.6deg)}
 #inicio h1 span{color:var(--miel)}
-#niveles{position:absolute;left:0;top:50%;transform:translateY(-50%)}#niveles button{--co:#ffe9b0;min-height:62px;padding-right:12px;font-size:18px}#niveles button:nth-child(2){--co:#f3b8c4}#niveles button:nth-child(3){--co:#cdb9f0}#niveles i{font-style:normal}
+#niveles{position:absolute;left:0;top:50%;transform:translateY(-50%)}#niveles button{--co:#ffe9b0;min-height:62px;padding-right:12px;font-size:18px}#niveles button:nth-child(2){--co:#f3b8c4}#niveles button:nth-child(3){--co:#cdb9f0}#niveles button:nth-child(4){--co:#a9dfee}#niveles i{font-style:normal}
 @media (orientation:landscape){#niveles i{display:none}#niveles button{font-size:26px;padding-right:18px}}
 @media (max-width:1100px) and (orientation:landscape){#inicio #niveles button{font-size:24px;min-width:0;padding-right:12px}#inicio header h1{font-size:46px}#niveles{gap:4px}}#niveles button .fig{width:48px;height:48px}
 .mundos.cinco{grid-template-columns:repeat(6,1fr)}.mundos.cinco>*{grid-column:span 2}.mundos.cinco>:nth-child(4){grid-column:2/span 2}
+@media (orientation:landscape){#inicio header{gap:14px}#niveles{position:static;transform:none;order:-1;flex:none}#inicio h1{flex:1;text-align:center;white-space:nowrap}#adultos{position:static;flex:none}}
+#mundos.cuatro{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+@media (max-width:900px) and (orientation:portrait){#inicio #niveles button{min-width:0;flex:1}}
+@media (max-width:620px){#niveles i{display:none}}
 @media (max-width:1240px) and (orientation:landscape){#inicio h1{font-size:clamp(40px,8vmin,64px)}}
 #adultos{position:absolute;right:0;top:4px}
 .mundos{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:clamp(14px,2.6vmin,28px) clamp(14px,2.4vw,34px);min-height:0;padding-top:10px}
@@ -109,6 +113,29 @@ h1,h2,.b,.tit{font-family:"Londrina Solid","Trebuchet MS",sans-serif;font-weight
 </section>
 
 <style>
+#tablero{flex:1;min-height:0;display:flex;gap:14px;padding:0 14px 16px;align-items:center;justify-content:center}
+#plano{position:relative;flex:none;border-radius:12px 16px 10px 15px;border:6px solid var(--papel);box-shadow:0 3px 0 #3d214040,0 16px 34px #3d214077;background:#4fa7c8 url(img/f_mapa.webp) center/100% 100%}
+#plano svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#plano .pz{position:absolute;padding:0;background:none}#plano .pz canvas,.suelta canvas{display:block;width:100%;height:100%}
+#plano .pz.cae{animation:cae .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes cae{from{transform:scale(1.35)}}
+.hueco{fill:#fffbf2;fill-opacity:.4;stroke:var(--tinta);stroke-width:7;stroke-dasharray:20 15;stroke-linejoin:round;vector-effect:none}
+.hueco.pide{animation:hueco 1s ease-in-out infinite}
+@keyframes hueco{50%{fill:#ffd21f;fill-opacity:.95}}
+#bandeja{flex:none;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:stretch;align-self:stretch;width:clamp(150px,17vw,230px);max-height:100%;overflow:auto;scrollbar-width:none}
+#bandeja .sue{touch-action:none;flex:0 1 128px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--papel) var(--pt);border-radius:9px 13px 8px 12px;box-shadow:0 3px 8px #3d214055;padding:6px 8px;font-weight:700;font-size:clamp(15px,2vmin,19px);line-height:1.1}
+#bandeja .sue .hu{flex:1;min-height:0;width:100%;display:grid;place-items:center}#bandeja .sue canvas{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+#bandeja .sue.fuera{opacity:.35}
+#bandeja .b{white-space:normal;font-size:22px;padding:10px 12px}#bandeja p{margin:0;text-align:center;font-weight:700;font-size:21px;line-height:1.25;background:#fcf3e4e6;border-radius:12px;padding:12px}
+.suelta{position:fixed;z-index:30;pointer-events:none;filter:drop-shadow(0 12px 10px #1d0f2088)}
+@media (orientation:portrait){#tablero{flex-direction:column}#bandeja{flex-direction:row;flex-wrap:wrap;width:100%;align-self:auto;min-height:150px;align-items:center;align-content:center}#bandeja .sue{flex:0 1 150px;height:120px}}
+</style>
+<section id="mapa" class="v mesa" hidden>
+  <header class="barra"><button class="b i" id="demapa" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Mapa de España</h2><button class="b i fin" id="oirmapa" aria-label="Escuchar"><img src="img/oir.webp" alt=""></button></header>
+  <div id="tablero"><div id="plano"></div><div id="bandeja"></div></div>
+</section>
+
+<style>
 .pasos{display:flex;gap:8px;margin:0 auto;padding:0;list-style:none}
 .fase{position:relative;display:grid;justify-items:center;align-content:center;white-space:nowrap;width:124px;height:82px;padding:2px 4px 3px;border:3px solid transparent;border-radius:18px 23px 17px 22px;background:var(--co);font-weight:700;font-size:17px;line-height:1.1;box-shadow:0 3px 0 #3d214055}
 .fase .fig{width:52px;height:52px}
@@ -129,7 +156,7 @@ h1,h2,.b,.tit{font-family:"Londrina Solid","Trebuchet MS",sans-serif;font-weight
 #eco .carta>img{height:clamp(130px,30vmin,300px);max-width:60vw;object-fit:contain}
 .silabas{display:flex;gap:clamp(12px,3vmin,30px);font-weight:700;font-size:min(clamp(54px,12vmin,120px),calc(70vw/var(--n,4)));line-height:1;transition:gap .35s}
 .silabas>span{display:grid;place-items:center;min-width:1.25em;padding:.04em .16em .3em;border-radius:.2em .26em .18em .24em;background:#fffbf2;box-shadow:inset 0 0 0 4px #3d214030;color:#c9432d;transition:transform .2s,background .2s,padding .35s,box-shadow .3s,min-width .35s}
-.silabas>span:nth-child(2n){color:#2360b0}
+.silabas>span:nth-of-type(2n){color:#2360b0}.silabas:has(.salto){flex-wrap:wrap;justify-content:center;max-width:88vw;font-size:min(clamp(44px,9.5vmin,96px),calc(70vw/var(--n,4)))}.salto{flex-basis:100%;height:0}
 .silabas>span.suena{background:#ffd76a;transform:translateY(-.12em) scale(1.16);box-shadow:inset 0 0 0 5px var(--tinta),0 14px 20px #3d214055;z-index:1}
 .silabas.junta{gap:0;background:#ffd76a;border-radius:.22em;box-shadow:0 0 0 5px var(--tinta),0 14px 24px #3d214055;animation:fiesta .8s}
 .silabas.junta>span{background:none;box-shadow:none;padding-inline:0;min-width:0}.silabas.junta>span:first-child{padding-left:.2em}.silabas.junta>span:last-child{padding-right:.2em}
@@ -195,6 +222,7 @@ h1,h2,.b,.tit{font-family:"Londrina Solid","Trebuchet MS",sans-serif;font-weight
 .casillas span{transition:transform .2s,background .2s}.casillas span.on{color:#c9432d}.casillas span.on.par{color:#2360b0}.casillas span.suena{background:#ffd76a!important;transform:translateY(-10%) scale(1.12);box-shadow:0 0 0 4px var(--tinta)}
 .casillas.junta{animation:fiesta .8s}/* al decir la palabra entera se cierran los huecos */
 .casillas.junta span.sil{margin-right:-4px}.casillas.junta span{background:#ffd76a;margin:0 -4px;border-radius:0;box-shadow:0 5px 12px #3d214055}
+.anchas span,.fichas.anchas button{width:auto;min-width:min(12vw,110px);padding:0 .3em;height:min(8.6vw,92px);font-size:min(6vw,52px)}
 .fichas button.pista{animation:llama .7s ease-in-out infinite;box-shadow:0 0 0 5px #45a03c}
 .casillas:not(.junta) span.sil{margin-right:clamp(8px,2vmin,22px)}
 .fichas button{background:var(--miel);box-shadow:0 6px 0 #b9782a,0 12px 18px #3d214044;border:3px solid var(--tinta)}
@@ -293,7 +321,21 @@ const PAL={sol:['un','sol'],luna:['una','lu-na'],alien:['un','a-lien'],planeta:[
  'Isis':['a','I-sis','la diosa de las alas'],
  'Anubis':['a','A-nu-bis','el dios chacal'],
  'Horus':['a','Ho-rus','el dios halcón'],
- 'Bastet':['a','Bas-tet','la diosa gata']};
+ 'Bastet':['a','Bas-tet','la diosa gata'],
+ // Nivel 4: geografía de España. Nombres según el Atlas Nacional de España (IGN).
+ 'Miño':['el','Mi-ño','el río de Galicia'],
+ 'Duero':['el','Due-ro','el río de Castilla y León'],
+ 'Tajo':['el','Ta-jo','el río más largo de la península'],
+ 'Guadiana':['el','Gua-dia-na','el río de Extremadura'],
+ 'Guadalquivir':['el','Gua-dal-qui-vir','el gran río de Andalucía'],
+ 'Ebro':['el','E-bro','el río que va al Mediterráneo'],
+ 'Pirineos':['los','Pi-ri-ne-os','las montañas que nos separan de Francia'],
+ 'Cordillera Cantábrica':['la','Cor-di-lle-ra Can-tá-bri-ca','las montañas del norte'],
+ 'Sistema Central':['el','Sis-te-ma Cen-tral','las montañas del centro'],
+ 'Sistema Ibérico':['el','Sis-te-ma I-bé-ri-co','las montañas del este'],
+ 'Sierra Morena':['','Sie-rra Mo-re-na','las montañas del norte de Andalucía'],
+ 'Sistema Bético':['el','Sis-te-ma Bé-ti-co','las montañas del sur'],
+ 'Teide':['el','Tei-de','el volcán de Tenerife']};
 const ESC={
  espacio:{n:'Espacio',c:'#2a1d5c',g:'alien',p:{sol:[17,22],luna:[82,22],alien:[30,68],planeta:[72,68]},x:{cohete:[50,17],satelite:[50,56]},m:[['Pon el alien en la luna.','alien','luna'],['Pon el sol en el planeta.','sol','planeta']]},
  mar:{n:'Piratas',c:'#1f8d95',g:'loro',p:{isla:[19,22],mapa:[81,22],pulpo:[27,69],loro:[74,69]},x:{barco:[50,46],cangrejo:[50,92]},m:[['Pon el loro en el mapa.','loro','mapa'],['Pon el pulpo en la isla.','pulpo','isla']]},
@@ -307,7 +349,13 @@ const ESC={
  monstruos:{v:3,n:'Monstruos',c:'#3d3a72',g:'kraken',p:{'Medusa':[17,22],'kraken':[83,22],'Hidra':[17,71],'Cerbero':[50,71],'Equidna':[83,71]},x:{velero:[50,24]},m:[['Lleva a Cerbero con su madre Equidna.','Cerbero','Equidna'],['Lleva el kraken con la Hidra.','kraken','Hidra']]},
  inframundo:{v:3,n:'El inframundo',c:'#4b2f73',g:'Hades',p:{'Hades':[17,22],'fantasma':[83,22],'Caronte':[28,69],'Perséfone':[74,69]},x:{brasero:[50,24],granada:[51,86]},m:[['Lleva a Perséfone con Hades.','Perséfone','Hades'],['Lleva el fantasma a la barca de Caronte.','fantasma','Caronte']]},
  olimpo:{v:3,n:'Panteón griego',c:'#7a4a12',g:'Zeus',p:{'Zeus':[17,22],'Hera':[83,22],'Afrodita':[17,71],'Apolo':[50,71],'Artemisa':[83,71]},x:{rayo:[50,24]},m:[['Lleva a Apolo con su hermana Artemisa.','Apolo','Artemisa'],['Lleva a Hera con Zeus.','Hera','Zeus']]},
- egipto:{v:3,n:'Dioses egipcios',c:'#8a3d1c',g:'Anubis',p:{'Ra':[17,22],'Isis':[83,22],'Horus':[17,71],'Anubis':[50,71],'Bastet':[83,71]},x:{escarabajo:[50,24]},m:[['Lleva a Horus con su madre Isis.','Horus','Isis'],['Lleva a Bastet con Anubis.','Bastet','Anubis']]}};
+ egipto:{v:3,n:'Dioses egipcios',c:'#8a3d1c',g:'Anubis',p:{'Ra':[17,22],'Isis':[83,22],'Horus':[17,71],'Anubis':[50,71],'Bastet':[83,71]},x:{escarabajo:[50,24]},m:[['Lleva a Horus con su madre Isis.','Horus','Isis'],['Lleva a Bastet con Anubis.','Bastet','Anubis']]},
+ rios:{v:4,n:'Los ríos',c:'#2b7f93',g:'nutria',p:{'Miño':[17,22],'Duero':[50,22],'Tajo':[83,22],'Guadiana':[17,71],'Guadalquivir':[50,71],'Ebro':[83,71]},x:{trucha:[33.5,46],nutria:[66.5,48]},m:[]},
+ montanas:{v:4,l:.82,n:'Las montañas',c:'#3f7a4a',g:'cabra',p:{'Pirineos':[13,22],'Cordillera Cantábrica':[38,22],'Sistema Central':[63,22],'Sistema Ibérico':[88,22],'Sierra Morena':[25,71],'Sistema Bético':[50,71],'Teide':[75,71]},x:{aguila:[8,62],cabra:[93,72]},m:[]}};
+/* Mapa de España (2000 × 1500). Por pieza: caja [x0,y0,x1,y1] paso de la hoja de dibujo al mapa [escala,dx,dy] y sitio del nombre [x,y] */
+const MAPA={"Miño":[173.3,153.2,405.3,408.1,2.6,-160.839,-271.323,400,345],"Duero":[172.5,362.5,1057.2,573.3,1.163,-120.655,-88.384,640,452],"Guadiana":[309.4,828.4,959.3,1250.7,1.608,-427.764,-1213.28,640,893],"Guadalquivir":[486.8,1035.4,997.8,1314.6,2.049,-928.907,-1950.152,690,1140],"Ebro":[760.4,181.3,1510.9,638.9,1.39,-971.089,-112.789,1240,425],"Tajo":[87.7,565.7,1161.4,997.2,0.945,4.092,-284.343,690,768],"Pirineos":[1108.5,120.5,1815.6,390.7,1.516,-1616.311,57.299,1460,300],"Cordillera Cantábrica":[424.5,116.0,938.5,283.0,2.085,-821.1,27.735,670,240],"Sistema Central":[392.9,496.7,992.0,766.6,1.789,-638.903,-686.117,700,668],"Sistema Ibérico":[871.2,297.5,1325.3,774.4,1.561,-1114.7,-385.453,1140,600],"Sierra Morena":[419.4,944.4,1006.0,1136.4,1.827,-702.156,-1453.78,690,1038],"Sistema Bético":[568.7,913.6,1341.9,1414.9,1.386,-724.292,-1164.639,1010,1222],"Teide":[100.2,1330.0,240.2,1440.0,7.0,-591.593,-9250.0,170,1306]};
+const DATO={'Miño':'El Miño llega al océano Atlántico.','Duero':'El Duero llega al océano Atlántico.','Tajo':'El Tajo llega al océano Atlántico.','Guadiana':'El Guadiana llega al océano Atlántico.','Guadalquivir':'El Guadalquivir llega al océano Atlántico.','Ebro':'El Ebro llega al mar Mediterráneo.','Pirineos':'Los Pirineos separan España y Francia.','Cordillera Cantábrica':'La Cordillera Cantábrica está junto al mar Cantábrico.','Sistema Central':'El Sistema Central está en el centro de la península.','Sistema Ibérico':'El Sistema Ibérico está al este.','Sierra Morena':'Sierra Morena está al norte de Andalucía.','Sistema Bético':'El Sistema Bético está al sur.','Teide':'El Teide es el pico más alto de España.'};
+const temaDe=w=>Object.keys(ESC).find(k=>ESC[k].p[w]),GEO=Object.keys(ESC).filter(e=>ESC[e].v==4);
 const COL=['#2f2b33','#ffffff','#d9302c','#f9772a','#ffdf33','#45a03c','#4dbfb5','#2e6fc4','#7550a8','#f583b0','#fcc3a0','#8c4e2f'];
 // Paleta completa: cada fila de cuatro va de claro a oscuro. Los 12 primeros de COL son las ceras fijas.
 const PALETA=[['Rojo','#ffb3ad','#ff6b63','#d9302c','#9e1b1f'],['Rosa','#ffd3e2','#f583b0','#e0417f','#a3215c'],['Naranja','#ffd0a1','#ffa04d','#f9772a','#c9500f'],['Amarillo','#fff3a8','#ffdf33','#f2b90f','#b8860b'],
@@ -315,7 +363,7 @@ const PALETA=[['Rojo','#ffb3ad','#ff6b63','#d9302c','#9e1b1f'],['Rosa','#ffd3e2'
  ['Crema y piel','#ffe6d2','#fcc3a0','#e8a87c','#c68658'],['Marrón claro','#ecd3b0','#d2a672','#b98550','#a5612d'],['Marrón oscuro','#8c4e2f','#6b3a20','#4a2614','#2f180d'],['Gris','#ffffff','#cfccd3','#85808b','#2f2b33']];
 for(const [,...t] of PALETA)for(const c of t)if(!COL.includes(c))COL.push(c);
 // Ilustraciones pintadas con Gemini, recortadas como pegatinas
-const arch=w=>'img/'+(w=='Hidra'?'hidra2':w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'.webp';
+const arch=w=>'img/'+(w=='Hidra'?'hidra2':w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ /g,'-')+'.webp';
 const foto=(w,c='')=>`<img src="${arch(w)}" alt="" class="${c}" draggable="false">`;
 const ic=d=>`<svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const ICO={lapiz:foto('lapiz'),atras:foto('h_atras'),papelera:ic('M5 7h14M10 4h4M7 7l1 13h8l1-13'),
@@ -355,6 +403,7 @@ function fig(n,m){
   estrella1:()=>mv('<path d="M0-26L8-9L26-7L13 6L16 25L0 15L-16 25L-13 6L-26-7L-8-9Z" fill="#ffd21f"/>','1;1.1;1',1.8,'scale').replace('<g>','<g transform="translate(32 33)"><g>')+'</g>',
   estrella2:()=>[[20,24,'#ffd21f'],[44,42,'#ff9d1c']].map(([x,y,c],i)=>mv(`<path d="M0-26L8-9L26-7L13 6L16 25L0 15L-16 25L-13 6L-26-7L-8-9Z" fill="${c}" transform="scale(.72)"/>`,i?'1;1;1.12;1':'1;1.12;1;1',1.8,'scale').replace('<g>',`<g transform="translate(${x} ${y})"><g>`)+'</g>').join(''),
   estrella3:()=>[[32,18,'#ffd21f'],[17,44,'#ff9d1c'],[47,44,'#f0607e']].map(([x,y,c],i)=>mv(`<path d="M0-26L8-9L26-7L13 6L16 25L0 15L-16 25L-13 6L-26-7L-8-9Z" fill="${c}" transform="scale(.6)"/>`,['1;1.14;1;1;1','1;1;1.14;1;1','1;1;1;1.14;1'][i],2.2,'scale').replace('<g>',`<g transform="translate(${x} ${y})"><g>`)+'</g>').join(''),
+  estrella4:()=>[[18,18,'#ffd21f'],[47,18,'#ff9d1c'],[18,47,'#f0607e'],[47,47,'#58b8e8']].map(([x,y,c],i)=>mv(`<path d="M0-26L8-9L26-7L13 6L16 25L0 15L-16 25L-13 6L-26-7L-8-9Z" fill="${c}" transform="scale(.54)"/>`,['1;1.14;1;1;1;1','1;1;1.14;1;1;1','1;1;1;1.14;1;1','1;1;1;1;1.14;1'][i],2.2,'scale').replace('<g>',`<g transform="translate(${x} ${y})"><g>`)+'</g>').join(''),
   libro:()=>'<image href="img/libro.webp" width="64" height="64"/>',borra:()=>'<image href="img/h_g.webp" width="64" height="64"/>',lapiz:()=>'<image href="img/lapiz.webp" width="64" height="64"/>',oir:()=>'<image href="img/oir.webp" width="64" height="64"/>'
  })[n]()}</svg>`;
 }
@@ -394,8 +443,8 @@ addEventListener('pointerup',()=>{try{const u=new SpeechSynthesisUtterance(' ');
 function calla(){turno++;try{sonando?.stop()}catch{}sonando=null;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch{}return turno}
 /* Voces grabadas: cada sílaba, palabra y frase es un audio propio dentro de voz/*.bin; voz/*.json dice dónde empieza cada uno.
    Si se añade una palabra o frase hay que grabarla; mientras tanto la dice la voz del iPad. */
-const banco={},NUM=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];
-const claveVoz=t=>t.toLowerCase().replace(/\d/g,d=>NUM[d]).replace(/[¿?¡!.,;:]/g,'').replace(/\s+/g,' ').trim();
+const banco={},NUM=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece'];
+const claveVoz=t=>t.toLowerCase().replace(/\d+/g,d=>NUM[d]).replace(/[¿?¡!.,;:]/g,'').replace(/\s+/g,' ').trim();
 function cargaVoz(n){return banco[n]??=Promise.all([fetch(`voz/${n}.json`).then(r=>r.ok?r.json():Promise.reject()),fetch(`voz/${n}.bin`).then(r=>r.ok?r.arrayBuffer():Promise.reject())]).then(([m,b])=>({...m,b,h:new Map})).catch(()=>{delete banco[n];return null})}
 const miVoz=()=>S.aj.voz=='si'&&S.aj.loc!='ipad'?cargaVoz(S.aj.loc=='alex'?'alex':'dora'):null;
 function contexto(){ac??=new (self.AudioContext||self.webkitAudioContext)();if(ac.state!='running')ac.resume().catch(()=>{});return ac}
@@ -433,7 +482,7 @@ function emiteIpad(t){return new Promise(ok=>{
 async function di(t){const yo=calla();await pausa(60);if(yo==turno)await emite(t)}
 // Con la voz del iPad, sílabas que lee mal sueltas: h muda, rr inicial y «dra» (abreviatura de doctora)
 const SUENA={A:'a',Ha:'a',He:'e',Ho:'o',Hi:'i',E:'e',I:'i',ha:'a',hi:'i',rre:'re',dra:'drá'};
-const silabasDe=w=>PAL[w]?PAL[w][1].split('-'):[w];
+const silabasDe=w=>PAL[w]?PAL[w][1].split(/[- ]/):[w];
 const diSilaba=async(w,i)=>{const x=silabasDe(w)[i],B=await miVoz();return emite(SUENA[x]||x,B?.s[w]?.[i])};
 // Resalta y dice cada sílaba, hace una pausa y remata con la palabra entera. grupos: elementos de cada sílaba
 async function silabea(w,grupos,todo,dibujo){
@@ -449,12 +498,14 @@ async function silabea(w,grupos,todo,dibujo){
  todo.classList.add('junta');if(dibujo){dibujo.classList.remove('bota2');void dibujo.offsetWidth;dibujo.classList.add('bota2')}
  await Promise.all([emite(w),pausa(1100)]);if(va())await pausa(450);return va();
 }
-const tarjetas=(w,muda)=>{const t=el('div',{className:'silabas'+(muda?' muda':'')});t.style.setProperty('--n',w.length*.62+silabasDe(w).length*.55);t.append(...silabasDe(w).map(x=>el('span',{textContent:x})));return t};
+// Un nombre de dos palabras se reparte en dos filas
+const finPalabra=w=>PAL[w]&&w.includes(' ')?PAL[w][1].split(' ')[0].split('-').length-1:-1;
+const tarjetas=(w,muda)=>{const t=el('div',{className:'silabas'+(muda?' muda':'')}),L=w.split(' '),f=finPalabra(w);t.style.setProperty('--n',L.length>1?Math.max(...PAL[w][1].split(' ').map(x=>x.length*.62+x.split('-').length*.55)):w.length*.62+silabasDe(w).length*.55);silabasDe(w).forEach((x,i)=>{t.append(el('span',{textContent:x}));if(i==f)t.append(el('i',{className:'salto'}))});return t};
 // Ficha grande con el dibujo y la palabra por sílabas. Un toque la cierra.
 async function eco(w,muda){
  $('eco')?.remove();const t=tarjetas(w,muda),i=el('img',{src:arch(w),alt:''}),d=el('div',{id:'eco'},el('div',{className:'carta'},i,t,...(PAL[w]?.[2]&&!muda?[el('p',{className:'pista_',textContent:PAL[w][2][0].toUpperCase()+PAL[w][2].slice(1)})]:[])));
  const sec=SEC.map($).find(x=>!x.hidden);d.onclick=()=>{calla();d.remove();d.sigue?.()};sec.append(d);
- const cerrado=new Promise(f=>d.sigue=f);await Promise.race([silabea(w,[...t.children].map(x=>[x]),t,i),cerrado]);d.remove();
+ const cerrado=new Promise(f=>d.sigue=f);await Promise.race([silabea(w,[...t.querySelectorAll('span')].map(x=>[x]),t,i),cerrado]);d.remove();
 }
 
 
@@ -596,14 +647,14 @@ function cuaderno(lista,W,H,{libre=true,fondo,guia,pluma,calco,cambia}){
  return L;
 }
 // Renglones: línea de base, altura de la x, y guías de letras altas y bajas
-function pauta(c,x0,x1){
+function pauta(c,x0,x1,n=1){if(n>1){pauta(c,x0,x1);c.save();c.translate(0,1750);pauta(c,x0,x1,n-1);return c.restore()}
  c.fillStyle='#ffe9a855';c.fillRect(x0,-500,x1-x0,500);c.lineCap='butt';
  for(const [y,col,a] of [[0,'#1c8fe3',9],[-500,'#1c8fe3',5],[-1000,'#1c8fe366',4],[500,'#1c8fe366',4]]){c.strokeStyle=col;c.lineWidth=a;c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke()}
 }
 const plano=s=>s.flat();
 function modelo(c,w,col,a){c.lineCap=c.lineJoin='round';c.strokeStyle=c.fillStyle=col;c.lineWidth=a;for(const s of TRAZOS[w].s){if(s.length<2){c.beginPath();c.arc(s[0][0],s[0][1],a*.65,0,7);c.fill()}else linea(c,plano(s))}}
 const vistaPalabra=w=>(W,H)=>{ // la letra crece con la pantalla, con un tope cómodo para la mano
- const T=TRAZOS[w],x0=-260,x1=T.w+260,y0=-1130,y1=620,k=Math.min(W/(x1-x0),H/(y1-y0),.38);
+ const T=TRAZOS[w],x0=-260,x1=T.w+260,y0=-1130,y1=620+((T.n||1)-1)*1750,k=Math.min(W/(x1-x0),H/(y1-y0),.38);
  return{k,w:W,h:Math.min(H,(y1-y0)*k+40),ox:(W-(x1+x0)*k)/2,oy:-y0*k+20}};
 
 
@@ -612,14 +663,14 @@ const minis={},MK='pv-mini-';
 function pega(w){
  const P=pal(w),k=P.dt||1;if(minis[w]?.k==k)return minis[w].p;
  const p=(async()=>{
-  try{const g=JSON.parse(localStorage.getItem(MK+w));if(g?.k==k){const i=new Image();i.src=g.u;await i.decode();return i}}catch{}
+  try{const g=JSON.parse(localStorage.getItem(MK+w));if(g?.k==k){const i=new Image();i.src=g.u;await i.decode();i.m=g.m;return i}}catch{}
   if(P.d.some(t=>t[4]>9))await sellosListos;const c=base(1200,900,1);P.d.forEach(t=>trazo(c,t));
   const d=c.getImageData(0,0,1200,900).data;let a=1200,b=900,x1=0,y1=0;for(let y=0;y<900;y+=3)for(let x=0;x<1200;x+=3)if(d[(y*1200+x)*4+3]>30){a=Math.min(a,x);x1=Math.max(x1,x);b=Math.min(b,y);y1=Math.max(y1,y)}
   if(a>x1)return null;const m=26,w0=x1-a+2*m,h0=y1-b+2*m,z=Math.min(1,560/Math.max(w0,h0)),o=el('canvas',{width:w0*z,height:h0*z}),x=o.getContext('2d');x.scale(z,z);
   const s=el('canvas',{width:1200,height:900}),sx=s.getContext('2d');sx.drawImage(c.canvas,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle='#fffdf6';sx.fillRect(0,0,1200,900);
   for(let i=0;i<20;i++)x.drawImage(s,m-a+Math.cos(i*Math.PI/10)*13,m-b+Math.sin(i*Math.PI/10)*13);x.drawImage(c.canvas,m-a,m-b);
-  try{localStorage.setItem(MK+w,JSON.stringify({k,u:o.toDataURL('image/png')}))}catch{}
-  return o})();
+  try{localStorage.setItem(MK+w,JSON.stringify({k,m:m*z,u:o.toDataURL('image/png')}))}catch{}
+  o.m=m*z;return o})();
  minis[w]={k,p};return p;
 }
 const medida=i=>[i.naturalWidth||i.width,i.naturalHeight||i.height];
@@ -635,30 +686,30 @@ function letra(ts,alto,cls){const b=caja(ts);if(!b)return null;const q=Math.min(
 /* ---------- Navegación ---------- */
 let vista={n:'inicio',e:'espacio',w:'',p:0},arr=null,avisado=false;const ini=Date.now();
 const giro=i=>(['-1.6deg','1.1deg','-.7deg','1.5deg','-1.2deg','.8deg'])[i%6];
-const SEC=['inicio','mural','taller','premio','libro'];
+const SEC=['inicio','mural','mapa','taller','premio','libro'];
 function ir(v){
  vista={...vista,...v};if(!/frase|palabra|portada/.test(vista.n))vacia();
  document.documentElement.style.setProperty('--fondo',ESC[vista.e].c);
  const s=/frase|palabra|portada/.test(vista.n)?'taller':vista.n;SEC.forEach(k=>$(k).hidden=k!=s);
  if(s=='taller'){$('taller').classList.toggle('zurdo',S.aj.mano=='z')}
- ({inicio,mural,palabra:paso,frase:escribe,portada,premio,libro})[vista.n]();
+ ({inicio,mural,mapa,palabra:paso,frase:escribe,portada,premio,libro})[vista.n]();
 }
 const hechas_=e=>Object.keys(ESC[e].p).filter(w=>S.w[w]?.hecho).length;
 function inicio(){
  const carta=(i,bg,fig,tit,extra,lab,f)=>{const b=el('button',{ariaLabel:lab,innerHTML:`<span class="cinta"></span><span class="f"></span>${foto(fig,'p')}<span class="tit">${tit}${extra}</span>`});b.style.cssText=`--g:${giro(i)};--i:url(${bg})`;b.onclick=()=>{toc();f()};return b};
- const nv=[2,3].includes(S.aj.nivel)?S.aj.nivel:1,de=v=>Object.keys(ESC).filter(e=>(ESC[e].v||1)==v);
+ const nv=[2,3,4].includes(S.aj.nivel)?S.aj.nivel:1,de=v=>Object.keys(ESC).filter(e=>(ESC[e].v||1)==v);
  // Pestañas de nivel: estrellas para reconocerlas sin leer
- $('niveles').replaceChildren(...[1,2,3].map(v=>{const L=de(v),t=L.reduce((a,e)=>a+Object.keys(ESC[e].p).length,0),h=L.reduce((a,e)=>a+hechas_(e),0),b=el('button',{innerHTML:fig('estrella'+v,v==nv)+`<span><i>Nivel </i>${v}</span>`,ariaLabel:`Nivel ${v}: ${h} de ${t} palabras`});b.setAttribute('aria-pressed',v==nv);b.onclick=()=>{toc();S.aj.nivel=v;guarda('aj');inicio();di('Nivel '+['uno','dos','tres'][v-1])};return b}));
- $('mundos').classList.toggle('cinco',nv>1);
+ $('niveles').replaceChildren(...[1,2,3,4].map(v=>{const L=de(v),t=L.reduce((a,e)=>a+Object.keys(ESC[e].p).length,0),h=L.reduce((a,e)=>a+hechas_(e),0),b=el('button',{innerHTML:fig('estrella'+v,v==nv)+`<span><i>Nivel </i>${v}</span>`,ariaLabel:`Nivel ${v}: ${h} de ${t} palabras`});b.setAttribute('aria-pressed',v==nv);b.onclick=()=>{toc();S.aj.nivel=v;guarda('aj');inicio();di('Nivel '+NUM[v])};return b}));
+ $('mundos').classList.toggle('cinco',nv==2||nv==3);$('mundos').classList.toggle('cuatro',nv==4);
  $('mundos').replaceChildren(...Object.entries(ESC).filter(([,E])=>(E.v||1)==nv).map(([k,E],i)=>{const n=hechas_(k),tot=Object.keys(E.p);return carta(i,`img/m_${k}.webp`,E.g,E.n,`<span class="pt">${tot.map((_,j)=>`<i class="${j<n?'on':''}"></i>`).join('')}</span>`,`${E.n}: ${n} de ${tot.length} palabras`,()=>{ir({n:'mural',e:k});di(E.n)})}),
-  carta(5,'img/m_mesa.webp','libro','Mi libro','','Mi libro',()=>ir({n:'libro'})));
+  ...(nv==4?[carta(2,'img/m_mapa.webp','plano','El mapa','','El mapa de España',()=>ir({n:'mapa'}))]:[]),carta(5,'img/m_mesa.webp','libro','Mi libro','','Mi libro',()=>ir({n:'libro'})));
 }
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{toc();ir({n:b.dataset.a})});
 
 /* ---------- Mural ---------- */
 function mural(){
  const E=ESC[vista.e],X=esc(vista.e),ws=Object.keys(E.p);$('mural').style.backgroundImage=`url(img/f_${vista.e}.webp)`;$('nomb').textContent=E.n;$('otravez').innerHTML=fig('otra')+'<span>De nuevo</span>';$('otravez').style.visibility=ws.some(w=>S.w[w]?.d?.length||S.w[w]?.hecho)?'':'hidden';
- const sig=ws.find(w=>!pal(w).hecho),capa=$('capa'),W=capa.clientWidth,H=capa.clientHeight,lado=Math.min(W*.29,H*.37,310),mis=!sig&&X.mis<2;
+ const sig=ws.find(w=>!pal(w).hecho),capa=$('capa'),W=capa.clientWidth,H=capa.clientHeight,lado=Math.min(W*.29,H*.37,310)*(E.l||1),geo=E.v==4,mis=!geo&&!sig&&X.mis<2;
  const xs=Object.entries(E.x).map(([k,[x,y]])=>{const b=el('button',{className:'ex',innerHTML:foto(k),ariaLabel:'Personaje: '+k});b.style.cssText=`left:${x}%;top:${y}%;width:${lado*.6}px`;b.onclick=()=>{b.classList.remove('toc');void b.offsetWidth;b.classList.add('toc');[0,1,2].forEach(i=>nota(400+i*160+k.length*20,i*.07))};return b});
  capa.replaceChildren(...xs,...ws.map(w=>{
   const [x,y]=X.pos[w]||E.p[w],b=el('button',{className:'h'});b.dataset.w=w;b.style.cssText=`left:${x}%;top:${y}%;width:${lado}px;height:${lado}px`;
@@ -668,7 +719,7 @@ function mural(){
  const pie=$('pie');pie.replaceChildren();
  if(sig){const b=el('button',{className:'b si',innerHTML:foto(sig,'foto')+'Vamos con: '+sig+fig('sig',1)});b.onclick=()=>empieza(sig);pie.append(b)}
  else if(mis){const f=E.m[X.mis][0],o=el('button',{className:'b i',ariaLabel:'Escuchar la frase',innerHTML:foto('oir')});o.onclick=()=>{X.ayuda++;guarda('e',vista.e);di(f);rebus()};pie.append(el('p',{textContent:f,id:'mision'}),o)}
- else{const f=letra(X.ink,84,'frase'),b=el('button',{className:'b'+(f?'':' si'),innerHTML:ICO.lapiz+(f?'Cambiar mi frase':'Escribe tu frase')});b.onclick=()=>ir({n:'frase'});if(f)pie.append(f);pie.append(b)}
+ else{if(geo){const q=ws.some(w=>!X.map?.[w]),m=el('button',{className:'b'+(q?' si':''),innerHTML:foto('plano','foto')+(q?'¡Al mapa!':'Ver el mapa')});m.onclick=()=>{toc();ir({n:'mapa'})};pie.append(m);if(q)return}const f=letra(X.ink,84,'frase'),b=el('button',{className:'b'+(f?'':' si'),innerHTML:ICO.lapiz+(f?'Cambiar mi frase':'Escribe tu frase')});b.onclick=()=>ir({n:'frase'});if(f)pie.append(f);pie.append(b)}
 }
 // Menú de una palabra: entra directamente en la fase que se quiera
 function botFases(w,act,ve){
@@ -691,7 +742,50 @@ function arrastra(b,w){
   else{X.fallos++;guarda('e',vista.e);nota(180,0,.25,.1,'sine');$('mision').animate?.([{background:'#ffd21f'},{background:'#fffdf6'}],900);di('Lee otra vez.');rebus()}};
  b.addEventListener('pointerup',f);b.addEventListener('pointercancel',()=>{o=null;arr=null;b.style.transform=''});
 }
-let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vista.n=='mural'&&!arr)mural()},120)});
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!arr&&vista.n=='mural')mural();if(!arr&&vista.n=='mapa')mapa()},120)});
+
+/* ---------- El mapa: cada pieza dibujada se coloca en su sitio ---------- */
+const enMapa=w=>!!S.e[temaDe(w)]?.map?.[w];
+// Dónde va el dibujo del niño: su contorno ocupa el hueco, sin deformarlo demasiado. Devuelve [x,y,ancho,alto] en unidades del mapa
+function encaja(i,w){
+ const [x0,y0,x1,y1]=MAPA[w],[a,b]=medida(i),m=i.m||12,cw=a-2*m,ch=b-2*m,W=x1-x0,H=y1-y0;let sx=W/cw,sy=H/ch;
+ const f=sx/sy;if(f>1.35)sx=sy*1.35;else if(f<.74)sy=sx*1.35;
+ const z=Math.min(1,W*1.08/(cw*sx),H*1.25/(ch*sy));sx*=z;sy*=z;return[(x0+x1)/2-a*sx/2,(y0+y1)/2-b*sy/2,a*sx,b*sy];
+}
+function nombreMapa(c,w,z){const [X,Y]=MAPA[w].slice(7);c.save();c.font=`700 ${38*z}px Andika,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=9*z;c.strokeStyle='#fffbf2';c.fillStyle=TINTA;c.strokeText(w,X*z,Y*z);c.fillText(w,X*z,Y*z);c.restore()}
+const copia_=(i,n=560)=>{const [a,b]=medida(i),k=Math.min(1,n/Math.max(a,b)),cv=el('canvas',{width:a*k,height:b*k});cv.getContext('2d').drawImage(i,0,0,a*k,b*k);return cv};
+let nueva='';const fallosMapa={};
+async function mapa(){
+ const yo=mapa.n=(mapa.n||0)+1,T=$('tablero'),P=$('plano'),B=$('bandeja'),alto=innerHeight>innerWidth,cs=getComputedStyle(T),libreW=T.clientWidth-parseFloat(cs.paddingLeft)*2,libreH=T.clientHeight-16;
+ const listas=GEO.filter(e=>hechas_(e)==Object.keys(ESC[e].p).length),tema=GEO.includes(vista.e)?vista.e:GEO[0],orden_=[tema,...GEO.filter(e=>e!=tema)];
+ const faltan=orden_.filter(e=>listas.includes(e)).flatMap(e=>Object.keys(ESC[e].p).filter(w=>!enMapa(w))),porHacer=orden_.filter(e=>!listas.includes(e));
+ const band=alto?170:Math.min(230,Math.max(150,innerWidth*.17)),an=Math.min(alto?libreW:libreW-band-14,(alto?libreH-band-14:libreH)*4/3);
+ P.style.width=an+'px';P.style.height=an*.75+'px';const W=an-12,k=W/2000; // 6 px de borde a cada lado
+ $('demapa').onclick=()=>{toc();ir(GEO.includes(vista.e)&&hechas_(vista.e)?{n:'mural'}:{n:'inicio'})};
+ $('oirmapa').onclick=()=>di(faltan.length?'Lleva cada pieza a su sitio.':porHacer.length?'Primero, dibuja las piezas.':'¡Mapa completo!');
+ const hechos=GEO.slice().reverse().flatMap(e=>Object.keys(ESC[e].p).filter(enMapa)); // las montañas, debajo de los ríos
+ const im={};await Promise.all([...hechos,...faltan].map(async w=>{im[w]=await pega(w)}));if(yo!=mapa.n||vista.n!='mapa')return;
+ const pon=(e,c)=>e.style.cssText+=`;left:${c[0]*k}px;top:${c[1]*k}px;width:${c[2]*k}px;height:${c[3]*k}px`;
+ const huecos=faltan.map(w=>{const [,,,,e,x,y]=MAPA[w];return`<path class="hueco${(fallosMapa[w]||0)>1?' pide':''}" data-w="${w}" style="stroke-width:${6*e};stroke-dasharray:${20*e} ${15*e}" transform="scale(${1/e}) translate(${-x} ${-y})" d="${DIB[w][0][0][0]}"/>`}).join('');
+ const nombres=hechos.map(w=>{const [x,y]=MAPA[w].slice(7);return`<text x="${x}" y="${y}" font-size="38" font-weight="700" font-family="Andika,sans-serif" text-anchor="middle" dominant-baseline="middle" fill="#3d2140" stroke="#fffbf2" stroke-width="9" stroke-linejoin="round" paint-order="stroke">${w}</text>`}).join('');
+ const svg=h=>`<svg viewBox="0 0 2000 1500" aria-hidden="true">${h}</svg>`;
+ P.innerHTML=svg(huecos);P.append(...hechos.filter(w=>im[w]).map(w=>{const b=el('button',{className:'pz'+(w==nueva?' cae':''),ariaLabel:w},copia_(im[w]));b.dataset.w=w;pon(b,encaja(im[w],w));b.onclick=()=>{toc();di(DATO[w])};return b}));P.insertAdjacentHTML('beforeend',svg(nombres));nueva='';
+ const suelta=(b,w)=>{let o=null,g=null;const c=encaja(im[w],w),A=c[2]*k,H=c[3]*k,va=e=>{g.style.left=e.clientX-A/2+'px';g.style.top=e.clientY-H/2-(o.t=='touch'?26:0)+'px'};
+  b.addEventListener('pointerdown',e=>{if(arr)return;e.preventDefault();arr=w;o={x:e.clientX,y:e.clientY,t:e.pointerType};b.setPointerCapture(e.pointerId);g=el('div',{className:'suelta'},copia_(im[w]));g.style.width=A+'px';g.style.height=H+'px';document.body.append(g);va(e);b.classList.add('fuera');toc();di(w)});
+  b.addEventListener('pointermove',e=>{if(o)va(e)});
+  const fin=e=>{if(!o)return;const mov=Math.hypot(e.clientX-o.x,e.clientY-o.y),r=g.getBoundingClientRect(),p=P.getBoundingClientRect();g.remove();b.classList.remove('fuera');o=null;arr=null;if(e.type=='pointercancel'||mov<14)return;
+   const [x0,y0,x1,y1]=MAPA[w],dx=(r.x+r.width/2-p.x-6)/k-(x0+x1)/2,dy=(r.y+r.height/2-p.y-6)/k-(y0+y1)/2;
+   if(Math.hypot(dx,dy)<150){const e=temaDe(w),X=esc(e);(X.map??={})[w]=1;X.mis=2;delete fallosMapa[w];guarda('e',e);nueva=w;const todas=Object.keys(ESC[e].p).every(enMapa),fin_=GEO.every(q=>Object.keys(ESC[q].p).every(enMapa));vista.e=e;if(todas)confeti();else fanfarria();di(DATO[w]+(fin_?' ¡Mapa completo!':''));mapa()}
+   else{fallosMapa[w]=(fallosMapa[w]||0)+1;const X=esc(temaDe(w));X.fallos++;guarda('e',temaDe(w));nota(180,0,.25,.1,'sine');di('Mira la forma y prueba en otro sitio.');if(fallosMapa[w]>1)P.querySelector(`.hueco[data-w="${w}"]`)?.classList.add('pide')}};
+  b.addEventListener('pointerup',fin);b.addEventListener('pointercancel',fin)};
+ B.replaceChildren(...faltan.filter(w=>im[w]).map(w=>{const b=el('button',{className:'sue',ariaLabel:'Pieza: '+w},el('span',{className:'hu'},copia_(im[w],260)),el('span',{textContent:w}));b.dataset.w=w;suelta(b,w);return b}));
+ if(!faltan.length){
+  for(const e of porHacer){const b=el('button',{className:'b si',innerHTML:foto(ESC[e].g,'foto')+`<span>${ESC[e].n} ${hechas_(e)}/${Object.keys(ESC[e].p).length}</span>`});b.onclick=()=>{toc();ir({n:'mural',e});di(ESC[e].n)};B.append(b)}
+  if(!porHacer.length)B.append(el('p',{textContent:'¡Mapa completo!'}));
+  if(listas.includes(vista.e)){const b=el('button',{className:'b',innerHTML:ICO.lapiz+(esc(vista.e).ink.length?'Cambiar mi frase':'Escribe tu frase')});b.onclick=()=>ir({n:'frase'});B.append(b)}
+ }
+ if(mapa.v!=vista){mapa.v=vista;$('oirmapa').click()}
+}
 
 /* ---------- Los cuatro pasos de una palabra ---------- */
 const empieza=w=>{const P=pal(w),nueva=!caja(P.d);toc();ir({n:'palabra',w,p:nueva?0:P.fase||0,calla:nueva});if(nueva)eco(w).then(()=>{if(vista.w==w&&vista.p==0&&vista.n=='palabra')lee()})};
@@ -706,7 +800,7 @@ function paso(){
 const pinFases=()=>{const a=document.activeElement?.closest?.('#pasos');$('pasos').replaceChildren(...botFases(vista.w,vista.p,i=>{vista.p=i;paso()}).map(b=>el('li',{},b)));if(a)$('pasos').querySelector('[aria-current]')?.focus()};
 const sigue=()=>{vista.p++;fanfarria();paso()};
 function dibuja(w){
- const P=pal(w),G=DIB[w],hecha=P.hecho;let ultimo=P.d.slice(),modo='solo',k=0,L=null,cal=null,av=null,anim=0;repite=()=>eco(w);
+ const P=pal(w),G=DIB[w],hecha=P.hecho;let ultimo=P.d.slice(),modo=ESC[temaDe(w)]?.v==4&&!hecha?'pasos':'solo',k=0,L=null,cal=null,av=null,anim=0;repite=()=>eco(w);
  lee=()=>di(`Dibuja ${PAL[w][0]} ${w}${PAL[w][2]?', '+PAL[w][2]:''}.`);
  carga(arch(w)).then(i=>{cal=i;L?.pide()},()=>{});
  // En «Paso a paso», un lápiz enseña por dónde va cada parte
@@ -722,6 +816,7 @@ function dibuja(w){
   const s=boton('Ya está',hecha?()=>{fanfarria();ir({n:'mural'})}:sigue,1,fig('ok',1));pon.s=s;s.disabled=!caja(P.d);L?.pide()};
  pon();
  L=cuaderno(P.d,1200,900,{guia:()=>modo=='pasos'&&G[k],pluma,calco:()=>modo=='calco'&&cal,cambia:()=>{const a=pon.s.disabled,b=pon.s.disabled=!caja(P.d);P.dt=Date.now();if(!b)ultimo=P.d.slice();if(!b||!hecha)guarda('w',w);if(a!=b)pinFases()}});
+ if(modo=='pasos')ensena();
  limpia.push(()=>{if(hecha&&!caja(P.d)&&caja(ultimo)){P.d.splice(0,P.d.length,...ultimo);P.dt=Date.now();guarda('w',w)}});
 }
 // Lápiz pintado con la punta en el punto z
@@ -729,32 +824,32 @@ let puntaImg=null;carga('img/punta.webp').then(i=>puntaImg=i,()=>{});
 const lapicero=(c,z,h)=>{if(!puntaImg)return;const [a,b]=medida(puntaImg);c.drawImage(puntaImg,z[0]-h*.03,z[1]-h*.97,h*a/b,h)};
 const piezas=s=>s.match(/rr|ll|ch|qu|./g);
 function ordena(w){
- const P=pal(w);let n=0,fallos=0,listo=false;orden('¿Con qué letras se escribe?',0,w);lee=()=>di(`¿Con qué letras se escribe ${w}?`);
- const caj=el('div',{className:'casillas'}),fi=el('div',{className:'fichas'}),sil=PAL[w][1].split('-'),U=sil.flatMap(piezas),grupos=[];
- sil.forEach((s,i)=>grupos.push(piezas(s).map((_,j,a)=>{const e=el('span',{className:(j==a.length-1&&i<sil.length-1?'sil ':'')+(i%2?'par':'')});caj.append(e);return e})));
- const otras=[...'aeioulmnpst'].filter(l=>!w.includes(l)),t=[...U,otras[Math.random()*otras.length|0]];
+ const P=pal(w);let n=0,fallos=0,listo=false;const sil=silabasDe(w),larga=w.includes(' ')||sil.flatMap(piezas).length>9,que=larga?'sílabas':'letras',trozos=larga?x=>[x]:piezas,corte=finPalabra(w);orden(`¿Con qué ${que} se escribe?`,0,w);lee=()=>di(`¿Con qué ${que} se escribe ${w}?`);
+ const caj=el('div',{className:'casillas'+(larga?' anchas':'')}),fi=el('div',{className:'fichas'+(larga?' anchas':'')}),U=sil.flatMap(trozos),grupos=[];
+ sil.forEach((s,i)=>{grupos.push(trozos(s).map((_,j,a)=>{const e=el('span',{className:(j==a.length-1&&i<sil.length-1?'sil ':'')+(i%2?'par':'')});caj.append(e);return e}));if(i==corte)caj.append(el('i',{className:'salto'}))});const cas=grupos.flat();
+ const otras=larga?['pa','lo','mu','ti','se'].filter(x=>!U.some(u=>u.toLowerCase()==x)):[...'aeioulmnpst'].filter(l=>!w.includes(l)),t=[...U,otras[Math.random()*otras.length|0]];
  for(let i=t.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[t[i],t[j]]=[t[j],t[i]]}
  const lado=Math.min($('hoja').clientHeight*.4,280),dib=vivo(w,lado),z=el('div',{className:'sonido'},dib,caj,fi);
  repite=()=>silabea(w,grupos,caj,dib).then(()=>{if(!listo)caj.classList.remove('junta')});
  // La sílaba que toca: suena y se iluminan sus casillas
- const cual=()=>{let q=0;return sil.findIndex(s=>(q+=piezas(s).length)>n)};
+ const cual=()=>{let q=0;return sil.findIndex(s=>(q+=trozos(s).length)>n)};
  const unaSilaba=async i=>{const yo=calla();grupos[i].forEach(e=>e.classList.add('suena'));await pausa(80);if(yo==turno)await Promise.all([diSilaba(w,i),pausa(600)]);grupos[i].forEach(e=>e.classList.remove('suena'))};
  const acaba=async()=>{listo=true;P.orden=1;guarda('w',w);pinFases();await pausa(250);if(!caj.isConnected)return;fi.replaceChildren();const ok=await silabea(w,grupos,caj,dib);if(!caj.isConnected)return;
   fi.replaceChildren(cursiva(w));orden('Así se escribe a mano',0,w);lee=()=>di('Así se escribe a mano.');boton('Vamos a escribir',sigue,1,fig('traza',1));if(ok)lee()};
  fi.append(...t.map(l=>{const b=el('button',{textContent:l});b.onclick=()=>{if(listo)return;
   if(l!=U[n]){P.err++;fallos++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');nota(180,0,.2,.1,'sine');unaSilaba(cual());if(fallos>1)[...fi.children].find(x=>x.textContent==U[n]&&!x.classList.contains('gas'))?.classList.add('pista');return}
-  const c=caj.children[n],i=cual();suena_(n++);fallos=0;[...fi.children].forEach(x=>x.classList.remove('pista'));c.textContent=l;c.classList.add('on');b.classList.add('gas');
+  const c=cas[n],i=cual();suena_(n++);fallos=0;[...fi.children].forEach(x=>x.classList.remove('pista'));c.textContent=l;c.classList.add('on');b.classList.add('gas');
   if(n==U.length)acaba();else if(cual()!=i)unaSilaba(i);
  };return b}));
  $('hoja').append(z);
 }
-function cursiva(w){const T=TRAZOS[w],cv=el('canvas',{className:'cur',width:T.w+200,height:1750});cv.style.height='clamp(90px,20vmin,200px)';cv.style.maxWidth='90vw';cv.style.objectFit='contain';cv.style.background='#fffbf2';cv.style.borderRadius='7px';cv.style.boxShadow='0 8px 18px #3d214055';const c=cv.getContext('2d');c.translate(100,1130);modelo(c,w,'#1d2440',46);return cv}
+function cursiva(w){const T=TRAZOS[w],cv=el('canvas',{className:'cur',width:T.w+200,height:1750*(T.n||1)});cv.style.height=T.n?'clamp(150px,32vmin,320px)':'clamp(90px,20vmin,200px)';cv.style.maxWidth='90vw';cv.style.objectFit='contain';cv.style.background='#fffbf2';cv.style.borderRadius='7px';cv.style.boxShadow='0 8px 18px #3d214055';const c=cv.getContext('2d');c.translate(100,1130);modelo(c,w,'#1d2440',46);return cv}
 
 function traza(w){
  const P=pal(w),T=TRAZOS[w].s;let s=0,i=0,ink=[],v=null,espera=false,salidas=0,demo=0,dem=null,late=0,fin=false;
  orden('Sigue los números',w,w);repite=()=>eco(w);lee=()=>di(`Escribe ${w}. Empieza en el número ${s+1}.`);
  const L=lienzo(vistaPalabra(w),c=>{
-  L.usa(c);pauta(c,-L.v.ox/L.v.k,(L.v.w-L.v.ox)/L.v.k);modelo(c,w,'#c9cbd6',60);
+  L.usa(c);pauta(c,-L.v.ox/L.v.k,(L.v.w-L.v.ox)/L.v.k,TRAZOS[w].n);modelo(c,w,'#c9cbd6',60);
   for(const t of ink)trazo(c,t);if(v)trazo(c,v);
   const num=(q,n,on)=>{const r=on?64:40;c.beginPath();c.arc(q[0],q[1],r+(on?late*14:0),0,7);c.fillStyle=on?'#c9432d':'#8b90a8';c.fill();c.fillStyle='#fff';c.font=`700 ${r*1.35}px Andika,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(n,q[0],q[1]+4)};
   if(dem){c.fillStyle='#1c8fe3';c.beginPath();c.arc(dem[0],dem[1],40,0,7);c.fill();lapicero(c,dem,520)}
@@ -779,7 +874,7 @@ function traza(w){
 // De memoria, con ayudas que el niño pide cuando quiere: escuchar, mirar un momento o escribir sobre puntos
 function recuerda(w){
  const P=pal(w),ink=borrador[w]??=[];let ver=true,v=null,comp=false,tm,puntos=S.aj.mem=='siempre',c=null;
- const L=lienzo(vistaPalabra(w),x=>{L.usa(x);pauta(x,-L.v.ox/L.v.k,(L.v.w-L.v.ox)/L.v.k);
+ const L=lienzo(vistaPalabra(w),x=>{L.usa(x);pauta(x,-L.v.ox/L.v.k,(L.v.w-L.v.ox)/L.v.k,TRAZOS[w].n);
   if(puntos&&!ver&&!comp){x.save();x.setLineDash([1,62]);modelo(x,w,'#a79fb0',34);x.restore();const q=TRAZOS[w].s[0][0];x.fillStyle='#45a03c';x.beginPath();x.arc(q[0],q[1],44,0,7);x.fill()}
   if(ver)modelo(x,w,c?'#2e6fc488':'#1d2440',46);if(comp)modelo(x,w,'#ff9d1c99',46);for(const t of ink)trazo(x,t);if(v)trazo(x,v)});
  const ayuda=()=>{P.ay=(P.ay||0)+1;guarda('w',w)};
@@ -808,7 +903,7 @@ function libreta(clave,titulo,dicho,luego){
  let b;cuaderno(X.ink,1600,900,{libre:false,fondo:renglones,cambia:()=>{b.disabled=!X.ink.length;guarda('e',clave)}});
  b=boton('Ya está',luego,1,fig('ok',1));b.disabled=!X.ink.length;
 }
-function escribe(){libreta(vista.e,'Escribe qué pasa en tu mural','Escribe qué pasa en tu mural.',()=>{confeti();ir({n:'libro',ver:'m-'+vista.e});descanso()})}
+function escribe(){const t=ESC[vista.e].v==4?'Escribe algo sobre tu mapa':'Escribe qué pasa en tu mural';libreta(vista.e,t,t+'.',()=>{confeti();ir({n:'libro',ver:'m-'+vista.e});descanso()})}
 function portada(){libreta('portada','Ponle título a tu libro','Ponle título a tu libro.',()=>ir({n:'libro',ver:'portada'}))}
 $('volver').onclick=()=>{toc();ir({n:vista.n=='portada'?'libro':'mural'})};$('oir').onclick=()=>repite();
 
@@ -840,6 +935,8 @@ async function pinta(cv,p){ // página de 1600 × 1200
   for(const [w,x,y,z] of [['alien',250,270,400],['loro',1370,270,430],['dino',260,930,430],['dragón',1350,930,450],['dios',800,985,400],['sol',800,200,360]])cabe(c,await dibImg(w),x,y,z,z);
   tira(c,330,420,940,350);const t=letra(esc('portada').ink,340);if(t)cabe(c,t,800,595,850,290);else rotulo(c,'Mi libro',800,600,230,'#f6b84b');return}
  cubre(c,await fondoImg(p.e));
+ if(p.t=='m'&&ESC[p.e].v==4){cubre(c,await fondoImg('mapa'));for(const e of GEO.slice().reverse())for(const w in ESC[e].p)if(S.e[e]?.map?.[w]||e==p.e&&S.w[w]?.hecho){const i=await pega(w);if(!i)continue;const [x,y,a,b]=encaja(i,w);c.drawImage(i,x*.8,y*.8,a*.8,b*.8)}
+  for(const e of GEO)for(const w in ESC[e].p)if(S.e[e]?.map?.[w])nombreMapa(c,w,.8);const t=letra(esc(p.e).ink,150);if(t){tira(c,1080,1000,480,160);cabe(c,t,1320,1080,430,125)}return}
  if(p.t=='m'){const E=ESC[p.e],X=esc(p.e),t=letra(X.ink,200);for(const w in E.p){const i=await pega(w),[x,y]=X.pos[w]||E.p[w];if(i)cabe(c,i,x*16,y*(t?8.6:11)+30,430,340)}if(t){tira(c,120,930,1360,220);cabe(c,t,800,1040,1280,180)}return}
  if(!p.ok){c.fillStyle='#1d0f20';c.globalAlpha=.5;c.fillRect(0,0,1600,1200);c.globalAlpha=1;const f=await dibImg(p.w),[a,b]=medida(f),z=el('canvas',{width:a,height:b}),x=z.getContext('2d');x.drawImage(f,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#1d0f20';x.fillRect(0,0,a,b);c.save();c.shadowColor='#f6b84b';c.shadowBlur=50;cabe(c,z,800,500,840,800);c.restore();rotulo(c,'?',800,520,380,'#f6b84b');rotulo(c,p.w,800,1060,140);return}
  const i=await pega(p.w);if(i)cabe(c,i,800,450,1180,800);tira(c,300,890,1000,250);const t=letra(pal(p.w).ink,230);if(t)cabe(c,t,800,1015,900,210);
@@ -851,7 +948,7 @@ const baja={async save({filename,data}){const f=new File([data],filename,{type:d
 let pagAct=null,obs=null;
 function libro(){
  const P=paginas(),z=$('pags');obs?.disconnect();const n=P.filter(p=>p.t!='w'||p.ok).length;
- z.replaceChildren(...P.map(p=>{const cv=el('canvas'),b=el('button',{ariaLabel:p.t=='p'?'Portada':p.t=='m'?'Mural de '+ESC[p.e].n:p.ok?'Página: '+p.w:'Página por hacer: '+p.w},cv);b.p=p;b.cv=cv;b.onclick=()=>{if(p.t=='w'&&!p.ok)ir({n:'palabra',e:p.e,w:p.w,p:0});else if(p.t=='w')di(p.w);else if(p.t=='p')ir({n:'portada'})};return b}));
+ z.replaceChildren(...P.map(p=>{const cv=el('canvas'),b=el('button',{ariaLabel:p.t=='p'?'Portada':p.t=='m'?(ESC[p.e].v==4?'Mapa de ':'Mural de ')+ESC[p.e].n:p.ok?'Página: '+p.w:'Página por hacer: '+p.w},cv);b.p=p;b.cv=cv;b.onclick=()=>{if(p.t=='w'&&!p.ok)ir({n:'palabra',e:p.e,w:p.w,p:0});else if(p.t=='w')di(p.w);else if(p.t=='p')ir({n:'portada'})};return b}));
  // Solo se pintan las páginas cercanas, para no agotar la memoria del iPad
  obs=new IntersectionObserver(es=>es.forEach(e=>{const b=e.target;if(e.isIntersecting){if(!b.ya){b.ya=1;pinta(b.cv,b.p).catch(()=>{b.ya=0})}}else{b.ya=0;b.cv.width=b.cv.height=1}}),{root:z,rootMargin:'0px 60%'});
  [...z.children].forEach(b=>obs.observe(b));

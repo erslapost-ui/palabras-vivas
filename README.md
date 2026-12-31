@@ -2,7 +2,7 @@
 
 Juego para iPad que une dibujo y lectoescritura en español, para 6 y 7 años. Cada palabra se dibuja, se ordena, se traza en cursiva ligada y se escribe de memoria. Al terminarla, el dibujo cobra vida en su mundo y entra en «Mi libro».
 
-Tiene tres niveles: cinco mundos con 20 palabras cortas; cuatro mundos con 17 palabras más largas, con tildes y nombres propios; y cuatro mundos con 19 monstruos y dioses (monstruos, inframundo, panteón griego y dioses egipcios). Es un prototipo para uso familiar.
+Tiene cuatro niveles: cinco mundos con 20 palabras cortas; cuatro mundos con 17 palabras más largas, con tildes y nombres propios; cuatro mundos con 19 monstruos y dioses (monstruos, inframundo, panteón griego y dioses egipcios); y geografía de España (6 ríos y 7 cadenas montañosas), cuyas piezas se dibujan, se escriben y se colocan en el mapa. Es un prototipo para uso familiar.
 
 **Abrir la app:** https://erslapost-ui.github.io/palabras-vivas/
 
@@ -48,7 +48,8 @@ GitHub Pages publica la rama `main`. El iPad busca la versión nueva al volver a
 
 ## Créditos
 
-- Ilustraciones generadas con Gemini.
+- Ilustraciones generadas con Gemini. El mapa, los ríos y las montañas del nivel 4 están dibujados por código.
+- Datos del mapa: comunidades autónomas del Instituto Geográfico Nacional a través de es-atlas (MIT) y ríos y países de Natural Earth (dominio público), muy simplificados. Nombres según el Atlas Nacional de España.
 - Voces sintetizadas con Kokoro-82M (licencia Apache 2.0), voces «ef_dora» y «em_alex». Las palabras y frases nuevas hay que grabarlas; mientras tanto las dice la voz del iPad.
 - Tipografías Andika y Londrina Solid. Los trazos de cursiva parten de Playwrite. Las licencias están en `fuentes/`.
 
